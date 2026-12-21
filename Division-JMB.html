@@ -1,0 +1,2114 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>División de polinomios · Matemáticas JMB</title><style>* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+:root {
+  --ink: #193f31;
+  --green: #226047;
+  --pale: #e6f0e5;
+  --line: #d6dfd3;
+  --gold: #ffdf89;
+  --bg: #f6f6ee;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+.wrap {
+  width: min(1150px, 94%);
+  margin: auto;
+}
+.row,
+nav,
+.seg,
+.results {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.grow {
+  flex: 1;
+}
+header {
+  background: linear-gradient(112deg, var(--ink), var(--green));
+  color: white;
+  border-bottom: 4px solid #e6b737;
+  padding: 14px 0;
+}
+#brand {
+  font: bold 31px Georgia;
+  color: var(--gold);
+  padding-right: 17px;
+  border-right: 1px solid #ffffff50;
+}
+#sub,
+small,
+footer,
+label,
+#caption,
+#counter {
+  font-size: 14px;
+}
+#logo {
+  max-height: 48px;
+  max-width: 90px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #c6d3c7;
+  border-radius: 10px;
+  padding: 10px 15px;
+  max-width: 100%;
+  min-width: 0;
+}
+button,
+select {
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:hover:enabled,
+select:hover {
+  border-color: var(--green);
+  box-shadow: 0 2px 6px #14341d20;
+}
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 3px solid #cc9228;
+}
+header button {
+  background: #ffffff10;
+  border-color: #ffffff55;
+  color: white;
+  font-size: 16px;
+  padding: 8px 13px;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+}
+h1 {
+  font-size: clamp(26px, 4vw, 36px);
+  margin: 23px 0 17px;
+}
+small {
+  background: var(--pale);
+  padding: 3px 11px;
+  border-radius: 20px;
+}
+nav {
+  border-bottom: 1px solid var(--line);
+  gap: 4px;
+}
+nav button {
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 12px 20px;
+  font-size: 16px;
+}
+nav button.active {
+  border-color: var(--green);
+  color: var(--green);
+  background: var(--pale);
+  border-radius: 10px 10px 0 0;
+}
+section {
+  margin-top: 20px;
+}
+.toolbar {
+  margin-bottom: 16px;
+}
+.seg {
+  background: #e3e7dd;
+  border-radius: 12px;
+  padding: 4px;
+  gap: 0;
+}
+.seg button {
+  border: 0;
+  background: none;
+}
+.seg .active,
+.primary {
+  background: var(--green);
+  color: white;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(310px, 1fr);
+  gap: 18px;
+}
+article,
+details,
+dialog {
+  background: #fffefa;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  padding: 22px;
+  box-shadow: 0 5px 16px #27460f09;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.board,
+.guide {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.board {
+  padding: 18px 0 0;
+  overflow: hidden;
+}
+.board > .row {
+  padding: 0 22px;
+}
+.paper {
+  overflow: auto;
+  flex: 1;
+  display: grid;
+  min-height: 270px;
+  align-items: center;
+  background:
+    linear-gradient(#426b4410 1px, transparent 1px),
+    linear-gradient(90deg, #426b4410 1px, transparent 1px), #f9fbf5;
+  background-size: 22px 22px;
+  border-block: 1px solid var(--line);
+}
+#diagram {
+  width: max-content;
+  margin: auto;
+  padding: 28px 20px;
+}
+table {
+  border-collapse: collapse;
+  font:
+    clamp(20px, 2.4vw, 30px) / 1.35 Georgia,
+    serif;
+  font-variant-numeric: tabular-nums;
+}
+td {
+  padding: 4px 8px;
+  text-align: right;
+  white-space: nowrap;
+  min-width: 1.6em;
+}
+.bar {
+  border-left: 2px solid var(--ink);
+  padding-left: 16px;
+  text-align: left;
+}
+.under {
+  border-bottom: 2px solid var(--ink);
+}
+.hot,
+mark {
+  background: #ffe5a0;
+  color: #513708;
+  border-radius: 6px;
+}
+.blue {
+  color: #235f99;
+}
+.muted {
+  color: #748379;
+}
+.results {
+  padding: 0 22px 18px;
+}
+.results > div {
+  flex: 1;
+  min-width: 115px;
+}
+.results b,
+#counter,
+#caption,
+.tag {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.math,
+.formula {
+  font:
+    23px/1.55 Georgia,
+    serif;
+  overflow-wrap: anywhere;
+}
+.formula {
+  background: var(--pale);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  margin: 14px 0;
+}
+.frac {
+  display: inline-flex;
+  vertical-align: middle;
+  flex-direction: column;
+  text-align: center;
+  line-height: 1.1;
+  font-size: 0.81em;
+}
+.frac span + span {
+  border-top: 1px solid;
+}
+#track {
+  height: 6px;
+  border-radius: 5px;
+  background: var(--pale);
+  overflow: hidden;
+}
+#track div {
+  height: 100%;
+  background: #dfad30;
+  transition: width 0.25s;
+}
+#explain {
+  flex: 1;
+}
+#explain h2,
+article h2:first-child {
+  margin-top: 0;
+}
+#end {
+  border: none;
+  background: none;
+  text-decoration: underline;
+}
+details,
+#preview article {
+  margin-top: 16px;
+}
+summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+footer {
+  text-align: center;
+  padding: 26px 0;
+  color: #597361;
+}
+dialog {
+  max-width: min(94%, 610px);
+  width: 100%;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #10291fb0;
+}
+label {
+  font-weight: 600;
+}
+label input:not([type="checkbox"]),
+label select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+}
+input[type="checkbox"] {
+  accent-color: var(--green);
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+.fields label {
+  align-self: center;
+}
+#err,
+.bad {
+  color: #942d1a;
+}
+.ok {
+  color: #186341;
+}
+.task {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  break-inside: avoid;
+}
+.task p {
+  margin: 5px 0;
+}
+.space {
+  background: repeating-linear-gradient(transparent 0 29px, #ddd 29px 30px);
+}
+#mount {
+  margin-bottom: 14px;
+}
+#notes {
+  max-width: 850px;
+  margin: auto;
+}
+#notes h3 {
+  margin-top: 26px;
+}
+.classic article,
+.classic button,
+.classic details {
+  border-radius: 5px;
+  border-width: 2px;
+  box-shadow: 2px 3px 4px #19281624;
+}
+.classic .paper {
+  background: white;
+}
+.still * {
+  transition: none !important;
+  animation: none !important;
+}
+@media (max-width: 850px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .paper {
+    min-height: 190px;
+  }
+  nav button {
+    padding: 10px;
+    font-size: 14px;
+  }
+  .toolbar .grow {
+    display: none;
+  }
+  header .row {
+    gap: 6px;
+  }
+  header button {
+    padding: 7px;
+  }
+  #brand {
+    font-size: 22px;
+    padding-right: 6px;
+  }
+  header b,
+  #sub {
+    font-size: 12px;
+  }
+  article {
+    padding: 15px;
+  }
+  .guide {
+    gap: 10px;
+  }
+  #diagram {
+    padding: 20px 10px;
+  }
+  td {
+    padding: 4px;
+  }
+  .board > .row {
+    padding: 0 12px;
+  }
+  .toolbar button {
+    font-size: 13px;
+    padding: 9px;
+  }
+  .math,
+  .formula {
+    font-size: 20px;
+  }
+}
+@media (max-width: 520px) {
+  nav {
+    gap: 0;
+    justify-content: space-between;
+  }
+  nav button {
+    font-size: 12px;
+    padding: 10px 4px;
+  }
+  .toolbar {
+    justify-content: center;
+    gap: 6px;
+  }
+  .seg {
+    width: 100%;
+  }
+  .seg button {
+    flex: 1;
+  }
+  section {
+    margin-top: 12px;
+  }
+  header #home {
+    font-size: 12px;
+  }
+  .paper table {
+    font-size: 17px;
+  }
+  .board {
+    gap: 10px;
+  }
+  .results {
+    padding: 0 12px 10px;
+  }
+  h1 {
+    font-size: 23px;
+  }
+  #explain h2 {
+    font-size: 21px;
+  }
+}
+@page {
+  size: A4;
+  margin: 15mm;
+}
+@media print {
+  body {
+    background: white;
+    color: black;
+    font-size: 11pt;
+  }
+  header,
+  nav,
+  main > .row,
+  footer,
+  main > section:not(#sheets),
+  #sheetconfig,
+  #actions,
+  dialog {
+    display: none !important;
+  }
+  .wrap {
+    width: 100%;
+  }
+  #preview article {
+    padding: 0;
+    margin: 0;
+    border: none;
+    box-shadow: none;
+  }
+  .math,
+  .formula {
+    font-size: 14pt;
+  }
+  .task {
+    break-inside: avoid;
+  }
+  .space {
+    print-color-adjust: exact;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}
+#preview table {
+  font-size: 18px;
+}
+#preview td {
+  padding: 3px;
+}
+.aulaProjection .math {
+  font-size: 1.04em;
+}
+#operation {
+  font-size: 21px;
+  text-align: center;
+  padding: 0 12px;
+}
+@media print {
+  #preview table {
+    font-size: 12pt;
+  }
+  .task {
+    font-size: 10pt;
+  }
+  #preview td {
+    padding: 2px;
+  }
+}
+@media print {
+  .classSheet .task:nth-child(8) {
+    break-before: page;
+  }
+  .classKey .task:nth-child(6) {
+    break-before: page;
+  }
+}
+@media (min-width: 1500px) {
+  .wrap {
+    width: min(90%, 1500px);
+  }
+  .paper table {
+    font-size: 38px;
+  }
+  .math,
+  .formula {
+    font-size: 28px;
+  }
+  .guide {
+    font-size: 20px;
+  }
+  .guide button,
+  nav button {
+    font-size: 18px;
+  }
+}
+</style><body data-portable="true">
+<header><div class="wrap row"><strong id="brand">JMB</strong><img hidden id="logo" alt="Centro"><div class="grow"><b id="school">Matemáticas · 3.º ESO</b><div id="sub">3.2　Álgebra</div></div><button id="home">⌂ Índice</button><button id="reset" title="Reiniciar ejemplo" aria-label="Reiniciar ejemplo">↺</button><button id="full" aria-label="Pantalla completa" title="Pantalla completa">⛶</button></div></header>
+<main class="wrap"><div class="row"><h1 class="grow">División de polinomios</h1><small>v1.0</small></div>
+<nav id="tabs"></nav>
+<section id="lab">
+<div class="row toolbar"><div class="seg"><button id="long">División clásica</button><button id="ruff">Ruffini</button></div><div class="grow"></div><button id="edit">✎ Editar división</button><button id="random">⤨ Otro ejemplo</button></div>
+<div class="layout"><article class="board"><div class="row"><b class="grow" id="caption"></b><label><input id="zeros" type="checkbox" checked> Mostrar ceros</label></div><div class="math" id="operation" hidden></div><div class="paper" tabindex="0"><div id="diagram"></div></div><div class="results" id="results"></div></article>
+<article class="guide"><div class="row"><b id="counter" class="grow"></b><select id="level" aria-label="Explicación"><option>Completa</option><option>Básica</option></select></div><div id="track"></div><div id="explain" aria-live="polite"></div><div class="row"><button id="prev" aria-label="Paso anterior">←</button><button class="primary grow" id="next"></button></div><button id="end">Ver resolución completa</button></article></div>
+<details id="all"><summary>Desarrollo y comprobación</summary><div id="detail"></div></details>
+</section>
+<section hidden id="learn"><article id="notes"></article></section>
+<section hidden id="play"><div id="mount"></div><article><div id="config"></div><div id="game" hidden><div class="row"><b id="score" class="grow"></b><span id="clock"></span><button id="quit">Terminar</button></div><p id="status" hidden></p><div id="question"></div><form id="response"><div id="fields" class="row"></div><p id="err" role="alert"></p><div class="row"><button class="primary" id="check">Comprobar</button><button type="button" id="help">Consultar</button><button type="button" id="skip" hidden>Sin responder</button></div></form><div id="fb" aria-live="polite"></div><button class="primary" id="advance" hidden>Siguiente reto →</button></div><div id="summary"></div></article></section>
+<section hidden id="sheets"><article id="sheetconfig"></article><div id="preview"></div></section>
+<section hidden id="prefs"><article><h2>Personalización local</h2><div class="fields"><label>Centro<input id="center" placeholder="Matemáticas · 3.º ESO"></label><label>Subtítulo<input id="subtitle" placeholder="3.2 · Álgebra"></label><label>Estilo<select id="styleSel"><option>Interactivo</option><option>Clásico</option></select></label><label>Color<select id="theme"><option>Bosque</option><option>Océano</option><option>Ciruela</option></select></label><label>Logotipo PNG o JPG<input id="file" type="file" accept="image/png,image/jpeg"></label><label><input id="motion" type="checkbox"> Reducir movimiento</label></div><button id="remove">Quitar logotipo</button> <button class="primary" id="save">Guardar ajustes</button><p id="notice"></p></article></section>
+<footer>JMB　·　Matemáticas 3.º ESO　 /　 Álgebra　 /　 División de polinomios</footer></main>
+<dialog id="modal"><form method="dialog"><button style="float:right" aria-label="Cerrar">×</button></form><div id="content"></div></dialog>
+<script>/*MIT License
+
+Copyright (c) 2026 Modo aula contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+/* Modo aula 1.3.1 | MIT | Sin dependencias ni comunicaciones de red. */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (root) root.ModoAula = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  const VERSION = '1.3.1';
+  const uid = () => (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : 'id-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
+  const html = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const norm = s => String(s ?? '').trim().replace(/\s+/g,' ');
+  const date = () => new Date().toISOString();
+  const csvEscape = x => {let v=String(x ?? ''); if (/^[\t\r\n ]*[=+@-]/.test(v) && typeof x !== 'number')v="'"+v; return '"'+v.replace(/"/g,'""')+'"';};
+  const csv = rows => '\ufeff'+rows.map(r => r.map(csvEscape).join(';')).join('\r\n');
+  const safeName = s => norm(s).slice(0,120);
+  async function rosterText(file) {
+    // Excel puede exportar CSV en UTF-8 o en la codificación local de Windows.
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    if (bytes[0] === 255 && bytes[1] === 254) return new TextDecoder('utf-16le').decode(bytes);
+    if (bytes[0] === 254 && bytes[1] === 255) return new TextDecoder('utf-16be').decode(bytes);
+    try {
+      return new TextDecoder('utf-8', {fatal:true}).decode(bytes);
+    } catch {
+      return new TextDecoder('windows-1252').decode(bytes);
+    }
+  }
+  function csvRows(s) {
+    s = String(s).replace(/^\ufeff/,'');
+    const first = s.split(/\r?\n/,1)[0];
+    const delim = [';',',','\t'].sort((a,b)=>first.split(b).length-first.split(a).length)[0];
+    const rows=[]; let row=[], cell='', quote=false;
+    for (let i=0;i<s.length;i++) {let c=s[i]; if (c==='"') { if (quote && s[i+1]==='"'){cell+='"';i++;} else quote=!quote; }
+      else if(c===delim&&!quote){row.push(cell);cell='';} else if((c==='\n'||c==='\r')&&!quote){if(c==='\r'&&s[i+1]==='\n')i++;row.push(cell);if(row.some(x=>x.trim()))rows.push(row);row=[];cell='';}else cell+=c;}
+    row.push(cell);if(row.some(x=>x.trim()))rows.push(row);return rows;
+  }
+  function namesFromRows(rows) {
+    if(!rows.length)return [];
+    const header=rows[0].map(x=>norm(x).toLocaleLowerCase('es'));
+    let idx=header.findIndex(x=>['nombre','alumno','alumna','estudiante','name','nombre y apellidos','apellidos y nombre'].includes(x));
+    if(idx<0)idx=0; else rows=rows.slice(1);
+    return rows.map(r=>safeName(r[idx])).filter(Boolean);
+  }
+  function randomInt(max) {if(max<=1)return 0; if(typeof crypto !== 'undefined'&&crypto.getRandomValues){const a=new Uint32Array(1);const ceiling=Math.floor(4294967296/max)*max;do{crypto.getRandomValues(a)}while(a[0]>=ceiling);return a[0]%max;}return Math.floor(Math.random()*max);}
+  function download(name,data,type){const blob=data instanceof Blob?data:new Blob([data],{type});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+  const te=new TextEncoder(), td=new TextDecoder();
+  function u16(n){return [n&255,(n>>>8)&255]} function u32(n){return [n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255]}
+  function rd16(b,p){return b[p]|b[p+1]<<8;} function rd32(b,p){return (b[p]|b[p+1]<<8|b[p+2]<<16|b[p+3]<<24)>>>0;}
+  const crcTable=(()=>{let a=[];for(let i=0;i<256;i++){let c=i;for(let j=0;j<8;j++)c=c&1?0xedb88320^(c>>>1):c>>>1;a[i]=c>>>0;}return a})();
+  function crc32(b){let c=0xffffffff;for(let x of b)c=crcTable[(c^x)&255]^(c>>>8);return(c^0xffffffff)>>>0;}
+  function zipStore(files){let locals=[],centers=[],offset=0;for(const [name,value] of Object.entries(files)){const fn=te.encode(name),data=typeof value==='string'?te.encode(value):value,c=crc32(data);const local=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),...u32(c),...u32(data.length),...u32(data.length),...u16(fn.length),...u16(0),...fn]);locals.push(local,data);centers.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),...u32(c),...u32(data.length),...u32(data.length),...u16(fn.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...fn]));offset+=local.length+data.length;}
+    const centerSize=centers.reduce((a,b)=>a+b.length,0);const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(centers.length),...u16(centers.length),...u32(centerSize),...u32(offset),...u16(0)]);return new Blob([...locals,...centers,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  }
+  async function unzip(buf){const b=new Uint8Array(buf);let p=-1;for(let i=b.length-22;i>=Math.max(0,b.length-65557);i--)if(rd32(b,i)===0x06054b50){p=i;break;}if(p<0)throw Error('Archivo ZIP/XLSX no válido');const count=rd16(b,p+10),out={};let at=rd32(b,p+16);
+    for(let i=0;i<count;i++){if(rd32(b,at)!==0x02014b50)throw Error('Directorio ZIP incorrecto');const method=rd16(b,at+10),comp=rd32(b,at+20),n=rd16(b,at+28),extra=rd16(b,at+30),comment=rd16(b,at+32),start=rd32(b,at+42),name=td.decode(b.slice(at+46,at+46+n));const lp=start+30+rd16(b,start+26)+rd16(b,start+28);let bytes=b.slice(lp,lp+comp);if(method===8){if(typeof DecompressionStream==='undefined')throw Error('Este navegador no permite abrir XLSX comprimidos sin conexión. Prueba con Chrome, Edge o Firefox actualizados.');let ds=new DecompressionStream('deflate-raw');bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer());}else if(method!==0)throw Error('Compresión XLSX no compatible');out[name]=bytes;at+=46+n+extra+comment;}
+    return out;
+  }
+  const xmlEscape=s=>String(s??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c]));
+  function excelCol(n){let out='';for(n++;n;n=Math.floor((n-1)/26))out=String.fromCharCode(65+(n-1)%26)+out;return out;}
+  function xlsxBlob(sheets){const files={'[Content_Types].xml':'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+'</Types>',
+    '_rels/.rels':'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+    'xl/_rels/workbook.xml.rels':'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+'</Relationships>',
+    'xl/workbook.xml':'<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sheets.map((s,i)=>`<sheet name="${xmlEscape(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')+'</sheets></workbook>'};
+    sheets.forEach((s,i)=>{const rows=s.rows.map((r,j)=>`<row r="${j+1}">`+r.map((v,k)=>{if(v===null||v===undefined)return '';const pos=excelCol(k)+(j+1);return typeof v==='number'&&Number.isFinite(v)?`<c r="${pos}"><v>${v}</v></c>`:`<c r="${pos}" t="inlineStr"><is><t xml:space="preserve">${xmlEscape(v)}</t></is></c>`;}).join('')+'</row>').join('');files[`xl/worksheets/sheet${i+1}.xml`]=`<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${rows}</sheetData></worksheet>`;});return zipStore(files);
+  }
+  async function rowsFromXlsx(buffer){const z=await unzip(buffer);const parse=s=>new DOMParser().parseFromString(td.decode(s),'application/xml');const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main';const tag=(node,name)=>Array.from(node?.getElementsByTagNameNS(ns,name)||[]);const shared=z['xl/sharedStrings.xml']?tag(parse(z['xl/sharedStrings.xml']),'si').map(si=>tag(si,'t').map(t=>t.textContent).join('')):[];
+    const sheet=Object.keys(z).filter(x=>/^xl\/worksheets\/sheet\d+\.xml$/.test(x)).sort((a,b)=>Number(a.match(/\d+/)[0])-Number(b.match(/\d+/)[0]))[0];if(!sheet)throw Error('No se encontró una hoja de cálculo');const doc=parse(z[sheet]);const rows=tag(doc,'row').map(row=>{let cells=[];cells.sheetRow=Number(row.getAttribute('r'));tag(row,'c').forEach(cell=>{const ref=cell.getAttribute('r')||'A1',col=ref.match(/^[A-Z]+/)[0];let k=0;for(let ch of col)k=k*26+ch.charCodeAt(0)-64;k--;let value=cell.getAttribute('t')==='inlineStr'?tag(cell,'t').map(t=>t.textContent).join(''):tag(cell,'v')[0]?.textContent??'';if(cell.getAttribute('t')==='s')value=shared[Number(value)]??'';cells[k]=value;});return cells;});return rows;
+  }
+  async function namesFromXlsx(buffer){return namesFromRows(await rowsFromXlsx(buffer))}
+  function summarize(state){const active=state.events.filter(e=>!e.void&&!e.nonEvaluable);const students=state.students.map(s=>{const participations=state.events.filter(e=>e.studentId===s.id&&!e.void);const valid=active.filter(e=>e.studentId===s.id);const answered=valid.filter(e=>e.outcome==='correct'||e.outcome==='incorrect');const correct=answered.filter(e=>e.outcome==='correct').length;const incorrect=answered.length-correct;const unanswered=valid.filter(e=>e.outcome==='unanswered').length;const percent=answered.length?100*correct/answered.length:null;const grade=answered.length>=state.config.minForGrade?+(10*correct/answered.length).toFixed(2):null;return {id:s.id,name:s.name,first:s.first,last:s.last,present:s.present,participations:participations.length,evaluable:valid.length,correct,incorrect,unanswered,answered:answered.length,percent,grade};});
+    const topics=[...new Set(active.map(e=>e.topic||'General'))].map(topic=>{const all=active.filter(e=>(e.topic||'General')===topic);const answered=all.filter(e=>e.outcome!=='unanswered');const correct=answered.filter(e=>e.outcome==='correct').length;return {topic,participations:all.length,correct,incorrect:answered.length-correct,unanswered:all.length-answered.length,percent:answered.length?+(100*correct/answered.length).toFixed(1):null};});
+    const allAnswered=active.filter(e=>e.outcome!=='unanswered');return {students,topics,global:{students:students.length,participated:students.filter(x=>x.participations>0).length,participations:state.events.filter(e=>!e.void).length,evaluable:active.length,correct:allAnswered.filter(e=>e.outcome==='correct').length,incorrect:allAnswered.filter(e=>e.outcome==='incorrect').length,unanswered:active.filter(e=>e.outcome==='unanswered').length,percent:allAnswered.length?+(100*allAnswered.filter(e=>e.outcome==='correct').length/allAnswered.length).toFixed(1):null}};
+  }
+  const eligible = s => s.present && (!s.excluded || s.override);
+  const cleanCell = v => norm(String(v ?? '').replace(/[\u200B\u200E\u200F\u2060\uFEFF]/g,'').normalize('NFC'));
+  const lower = v => cleanCell(v).toLocaleLowerCase('es');
+  function rosterGroups(rows) {
+    const header = (rows[0] || []).map(lower);
+    if (!header.includes('curso') && !header.includes('participa')) return null;
+    for (const col of ['nombre','curso','participa']) {
+      if (!header.includes(col)) throw Error('Falta la columna '+col+' en el listado maestro');
+    }
+    const groups = new Map();
+    for (const [i,row] of rows.entries()) {
+      if (!i || !row.some(lower)) continue;
+      const line = row.sheetRow || i+1;
+      const cell = col => excelCol(header.indexOf(col)) + line;
+      const get = col => cleanCell(row[header.indexOf(col)]);
+      const group = get('curso'), first = get('nombre'), last = get('apellidos');
+      const name = get('alias') || first;
+      if (!first) throw Error(`${cell('nombre')}: falta el Nombre.`);
+      if (!group) throw Error(`${cell('curso')}: falta el Curso.`);
+      const flag = lower(get('participa')).replace(/_x000[9ad]_/gi,'').trim();
+      if (!flag) throw Error(`${cell('participa')}: falta Participa. Elige Sí o No.`);
+      if (!['sí','si','no','1','0','true','false'].includes(flag))
+        throw Error(`${cell('participa')}: valor de Participa no reconocido. Elige Sí o No en el desplegable y guarda el archivo.`);
+      const excluded = ['no','0','false'].includes(flag);
+      if (!groups.has(group)) groups.set(group,[]);
+      const students = groups.get(group);
+      if (name.length>120 || students.some(s=>lower(s.name)===lower(name)))
+        throw Error(`Fila ${line}: usa un alias único de hasta 120 caracteres en ${group}.`);
+      students.push({name,first,last,excluded,present:!excluded});
+    }
+    if (!groups.size) throw Error('No se encontraron cursos con alumnado');
+    return groups;
+  }
+  class Aula {
+    constructor(options={}){this.groups=new Map();this.options={autoDraw:false,...options};this.state={version:VERSION,sessionId:uid(),createdAt:date(),endedAt:null,metadata:{group:'',app:'',activity:'',...options.metadata},config:{selection:'round',minForGrade:3,showStatistics:false,sound:false,autoDraw:!!options.autoDraw,...options.config},enabled:false,students:[],roundRemaining:[],currentStudentId:null,question:null,events:[]};this.host=null;this.shadow=null;this._turn=null;this._busy=false;this._animation=Promise.resolve();this.onChange=options.onChange||(()=>{});}
+    emit(event){try{this.onChange({type:event,state:this.snapshot(),summary:this.summary()});}catch(e){console.error(e)}this.render();}
+    snapshot(){return JSON.parse(JSON.stringify(this.state));}
+    summary(){return summarize(this.state);}
+    enable(v=true){this.state.enabled=!!v;this.emit('enabled');return this;}
+    setMetadata(m){for(const k of ['group','app','activity'])if(k in m)this.state.metadata[k]=String(m[k]);this.emit('metadata');return this;}
+    setConfig(c){if(c.selection&& !['round','random'].includes(c.selection))throw Error('Sorteo inválido');if(c.minForGrade!==undefined&&(!Number.isInteger(+c.minForGrade)||+c.minForGrade<1))throw Error('Mínimo inválido');Object.assign(this.state.config,c);this.emit('config');return this;}
+    setStudents(names){if(this.state.events.length)throw Error('No se puede sustituir alumnado tras registrar respuestas; inicia una sesión nueva');this._turn=null;this.state.currentStudentId=null;let used=new Set();this.state.students=(Array.isArray(names)?names:[]).map(x=>typeof x==='string'?{name:x}:x).map(x=>({...x,id:uid(),name:safeName(x.name),present:x.present!==false && !x.excluded,override:false})).filter(x=>{const key=x.name.toLocaleLowerCase('es');if(!x.name||used.has(key))return false;used.add(key);return true;});this.resetRound();this.emit('students');return this;}
+    addStudent(name){const n=safeName(name);if(!n)throw Error('Escribe un nombre');if(this.state.students.some(s=>s.name.toLocaleLowerCase('es')===n.toLocaleLowerCase('es')))throw Error('Ese nombre ya existe');this.state.students.push({id:uid(),name:n,present:true});this.resetRound();this.emit('students');return this;}
+    editStudent(id,name){const s=this.state.students.find(s=>s.id===id);if(!s)throw Error('Alumno no encontrado');const n=safeName(name);if(!n||this.state.students.some(x=>x.id!==id&&x.name.toLocaleLowerCase('es')===n.toLocaleLowerCase('es')))throw Error('Nombre vacío o duplicado');s.name=n;this.emit('students');return this;}
+    setPresent(id,present){const s=this.state.students.find(s=>s.id===id);if(!s)throw Error('Alumno no encontrado');if(present && s.excluded && !s.override)throw Error('Habilita primero la excepción');s.present=!!present;if(!s.present&&id===this.state.currentStudentId){this._turn=null;this.state.currentStudentId=null;}this.state.roundRemaining=this.state.roundRemaining.filter(x=>x!==id);if(present&&!this.state.roundRemaining.length)this.resetRound();this.emit('attendance');return this;}
+    resetRound(){this.state.roundRemaining=this.state.students.filter(eligible).map(s=>s.id);this.emit('round');return this;}
+    setQuestion(q,{draw=this.options.autoDraw}={}){if(this._busy)throw Error('Espera a que termine el sorteo');this._turn=null;if(this.state.endedAt)throw Error('Sesión finalizada');this.state.question=q?{id:String(q.id||uid()),text:String(q.text||''),topic:String(q.topic||'General')}:null;this.state.currentStudentId=null;this.emit('question');if(draw&&this.state.enabled&&this.state.question)return this.draw();return null;}
+    // Only the active class is serialized. The rest of the day stays in memory.
+    loadRoster(rows, master = false) {
+      const groups = rosterGroups(rows);
+      if (master && !groups) throw Error('Se requieren Curso y Participa');
+      if (!groups) return this.setStudents(namesFromRows(rows));
+      if (this._busy) throw Error('Espera al final del sorteo');
+      if (this.groups.size || this.state.students.length || this.state.events.length) {
+        if (!confirm('¿Sustituir toda la jornada? Guarda antes los resultados de cada curso.')) return;
+      }
+      this.options.beforeEnd?.();
+      this.groups = new Map();
+      for (const [group, students] of groups) {
+        const session = new Aula({metadata:{...this.state.metadata,group}});
+        session.state.config = {...this.state.config};
+        session.state.enabled = this.state.enabled;
+        session.setStudents(students);
+        this.groups.set(group, session.state);
+      }
+      this.activate(this.groups.values().next().value);
+    }
+    activate(state) {
+      this.state = state;
+      this._turn = null;
+      state.question = state.currentStudentId = null;
+      this.emit('group');
+    }
+    selectGroup(group) {
+      if (this._busy || !this.groups.has(group)) throw Error('No se puede cambiar de curso');
+      if (group === this.state.metadata.group) return;
+      this.options.beforeEnd?.();
+      this.groups.set(this.state.metadata.group, this.state);
+      this.activate(this.groups.get(group));
+    }
+    leaveDay() {
+      if (this._busy) throw Error('Espera al final del sorteo');
+      this.options.beforeEnd?.();
+      this.groups.clear();
+      this.activate(new Aula({metadata:this.options.metadata,autoDraw:this.options.autoDraw}).state);
+    }
+    setOverride(id, value) {
+      const student = this.state.students.find(x => x.id === id);
+      if (!student?.excluded) throw Error('Alumno no excluido');
+      student.override = value;
+      this.setPresent(id,value);
+    }
+    draw(manualId = null) {
+      if (this.options.canDraw && !this.options.canDraw()) throw Error('Inicia una pregunta antes de sortear');
+      if (this._busy) throw Error('Sorteo en curso');
+      const s = this.state;
+      if (!s.enabled || s.endedAt) throw Error('Activa una sesión no finalizada');
+      const ids = s.students.filter(eligible).map(x => x.id);
+      if (!ids.length) throw Error('No hay alumnado presente');
+      if (manualId !== null && !ids.includes(manualId)) throw Error('Alumno no disponible');
+      let pool = ids;
+      if (s.config.selection === 'round') {
+        s.roundRemaining = s.roundRemaining.filter(id => ids.includes(id));
+        if (!s.roundRemaining.length) s.roundRemaining = [...ids];
+        pool = s.roundRemaining;
+      }
+      const picked = manualId ?? pool[randomInt(pool.length)];
+      if (s.config.selection === 'round') s.roundRemaining = pool.filter(id => id !== picked);
+      s.currentStudentId = picked;
+      this._turn = {id:uid(),studentId:picked,questionId:s.question?.id,manual:manualId!==null};
+      this._busy = !!this.shadow && !this._turn.manual;
+      this._settingsOpen = false;
+      this.emit('draw');
+      this._animation = this._busy ? this.animate(picked) : Promise.resolve();
+      return {...s.students.find(x=>x.id===picked),turnId:this._turn.id};
+    }
+    async animate(id) {
+      const root = this.shadow;
+      const overlay = root.querySelector('.overlay');
+      const track = root.querySelector('.reel');
+      const stop = root.querySelector('#stopDraw');
+      const winner = this.state.students.find(x=>x.id===id).name;
+      const names = this.state.students.filter(eligible).map(x=>x.name);
+      const interval = {slow:240,normal:125,fast:65}[this.state.config.speed] || 125;
+      const random = () => names[randomInt(names.length)];
+      const fill = items => {
+        track.innerHTML = items.map(n=>`<div class="reel-item"><span>${html(n)}</span></div>`).join('');
+        // Ajustar cada alias largo sin reducir los demás.
+        const width = track.clientWidth - 20;
+        const sizes = [...track.children].map(row => row.firstChild.scrollWidth);
+        [...track.children].forEach((row,i) => {
+          if (sizes[i] > width) row.style.fontSize = (width / sizes[i]) + 'em';
+        });
+      };
+      overlay.hidden = false;
+      overlay.setAttribute('aria-hidden','false');
+      root.querySelector('.panel').inert = true;
+      if (this.state.config.sound) {
+        try {
+          const ctx = new AudioContext(), osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.frequency.value=660; gain.gain.value=.025;
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(); osc.stop(ctx.currentTime+.085); osc.onended=()=>ctx.close();
+        } catch {}
+      }
+      try {
+        const sequence = Array.from({length:24},random);
+        fill([...sequence,sequence[0]]);
+        const spin = track.animate([{transform:'translateY(0)'},{transform:'translateY(-2400%)'}],
+                                   {duration:24*interval,iterations:Infinity});
+        if (this.state.config.manualStop) {
+          stop.hidden = false;
+          stop.focus();
+          await new Promise(resolve => stop.onclick = resolve);
+          stop.hidden = true;
+        } else await new Promise(resolve=>setTimeout(resolve,1300));
+        // Continue from the visible fractional row, matching the initial velocity.
+        const position = (spin.currentTime || 0) / interval % 24;
+        const start = Math.floor(position);
+        const offset = position - start;
+        const count = Math.round(700/interval);
+        const tail = Array.from({length:count},(_,i)=>sequence[(start+i)%24]);
+        spin.cancel();
+        fill([...tail,winner]);
+        const brake = track.animate([{transform:`translateY(-${offset*100}%)`},
+          {transform:`translateY(-${count*100}%)`}],
+          {duration:1400,easing:'cubic-bezier(.3,.6,.6,1)',fill:'forwards'});
+        await brake.finished;
+        overlay.querySelector('.hint').textContent = '¡'+winner+'!';
+        await new Promise(resolve=>setTimeout(resolve,320));
+      } finally {
+        overlay.hidden = true;
+        this._busy = false;
+        this.emit('drawComplete');
+      }
+    }
+    currentTurn(){return this._turn?{...this._turn}:null;}
+    isDrawing(){return this._busy;}
+    async sortear(){if(!this.state.enabled||this.state.endedAt)return null;const student=this.draw();await this._animation;return student;}
+    async nuevaPregunta(question,{sortear=this.options.autoDraw}={}){if(this.state.endedAt)return null;this.setQuestion(question,{draw:false});return sortear?this.sortear():null;}
+    registrarResultado({correcto,resultado,turnId,respuesta='',noEvaluable=false}={}){if(!this.state.enabled||this.state.endedAt)return null;if(!turnId||turnId!==this._turn?.id)throw Error('Turno inexistente o desactualizado');return this.record(resultado??(correcto===true?'correct':correcto===false?'incorrect':'unanswered'),{nonEvaluable:noEvaluable,response:respuesta});}
+    mostrarEstadisticas(){this._settingsOpen=true;this.setConfig({showStatistics:true});}
+    record(outcome,{nonEvaluable=false,response=''}={}){if(this._busy)throw Error('Sorteo en curso');if(!this.state.enabled)throw Error('Modo aula desactivado');if(this._turn&&this.state.events.some(e=>e.turnId===this._turn.id&&!e.void))throw Error('Turno ya registrado: rectifica en el historial');if(!['correct','incorrect','unanswered'].includes(outcome))throw Error('Resultado inválido');if(!this.state.currentStudentId||!this.state.question)throw Error('Necesitas una pregunta y un alumno seleccionado');if(this.state.endedAt)throw Error('Sesión finalizada');const event={id:uid(),app:this.options.metadata?.app||this.state.metadata.app,manual:!!this._turn?.manual,turnId:this._turn?.id||uid(),response:String(response),timestamp:date(),studentId:this.state.currentStudentId,questionId:this.state.question.id,question:this.state.question.text,topic:this.state.question.topic,outcome,void:false,nonEvaluable:!!nonEvaluable};this.state.events.push(event);this.emit('record');return event;}
+    updateEvent(id,changes){const e=this.state.events.find(e=>e.id===id);if(!e)throw Error('Registro inexistente');if(this.state.endedAt)throw Error('La sesión está finalizada');for(const k of ['outcome','void','nonEvaluable'])if(k in changes){if(k==='outcome'&&!['correct','incorrect','unanswered'].includes(changes[k]))throw Error('Resultado inválido');e[k]=changes[k];}this.emit('correction');return this;}
+    end(){this.options.beforeEnd?.();this.state.endedAt=date();this.emit('end');return this;}
+    newSession({keepStudents=true}={}){const prev=this.state,students=keepStudents?prev.students.map(x=>({...x,override:false})):[];this._turn=null;this.state={...prev,sessionId:uid(),createdAt:date(),endedAt:null,students:[],roundRemaining:[],currentStudentId:null,question:null,events:[]};this.setStudents(students);this.emit('newSession');return this;}
+    serialize(){return JSON.stringify(this.state,null,2);}
+    restore(json){const s=typeof json==='string'?JSON.parse(json):json;if(!s||!Array.isArray(s.students)||!Array.isArray(s.events)||!s.config||!s.metadata||!Array.isArray(s.roundRemaining))throw Error('Sesión inválida');if(!['1.0.0','1.1.0','1.1.1',VERSION].includes(s.version))throw Error('Versión de sesión no compatible');if(this.options.hostEvaluation && s.metadata.app && s.metadata.app!==this.options.metadata.app && !s.shared)throw Error('La sesión pertenece a otra aplicación');
+      if(this.groups.size && s.metadata.group!==this.state.metadata.group)throw Error('Selecciona antes el curso de la sesión');
+      this.state=JSON.parse(JSON.stringify(s));this.state.version=VERSION;this._turn=null;if(this.options.hostEvaluation)this.state.currentStudentId=null;this.emit('restore');return this;}
+    exportCSV(){const t=this.tables();return csv(t.individual)+'\r\n\r\n'+csv(t.detail)+'\r\n\r\n'+csv(t.topics)+'\r\n\r\n'+csv(t.global);}
+    tables(){const s=this.summary(),meta=this.state.metadata,common=[this.state.createdAt,meta.group,meta.app,meta.activity];return {
+      individual:[['Fecha inicio','Grupo','Aplicación','Actividad','Alumno','Presente','Participaciones','Evaluables','Aciertos','Errores','Sin responder','Respondidas','Porcentaje de acierto','Nota orientativa (0-10)','Nombre','Apellidos'],...s.students.map(x=>[...common,x.name,x.present?'Sí':'No',x.participations,x.evaluable,x.correct,x.incorrect,x.unanswered,x.answered,x.percent??'',x.grade??'',x.first||'',x.last||''])],
+      detail:[['Fecha inicio','Grupo','Aplicación','Actividad','Momento respuesta','Alumno','ID pregunta','Pregunta','Temática','Respuesta','Resultado','Anulada','No evaluable','Selección'],...this.state.events.map(e=>[common[0],meta.group,e.app||meta.app,meta.activity,e.timestamp,this.state.students.find(s=>s.id===e.studentId)?.name||'(eliminado)',e.questionId,e.question,e.topic,e.response||'',({'correct':'Acierto','incorrect':'Error','unanswered':'Sin responder'})[e.outcome],e.void?'Sí':'No',e.nonEvaluable?'Sí':'No',e.manual?'Directa':'Sorteo'])],
+      topics:[['Fecha inicio','Grupo','Aplicación','Actividad','Temática','Participaciones evaluables','Aciertos','Errores','Sin responder','Porcentaje'],...s.topics.map(x=>[...common,x.topic,x.participations,x.correct,x.incorrect,x.unanswered,x.percent??''])],
+      global:[['Fecha inicio','Fecha fin','Grupo','Aplicación','Actividad','Alumnos','Alumnos participantes','Participaciones','Evaluables','Aciertos','Errores','Sin responder','Porcentaje'],[this.state.createdAt,this.state.endedAt||'',meta.group,meta.app,meta.activity,s.global.students,s.global.participated,s.global.participations,s.global.evaluable,s.global.correct,s.global.incorrect,s.global.unanswered,s.global.percent??'']]};}
+    exportXLSX(){const t=this.tables();return xlsxBlob([{name:'Resumen individual',rows:t.individual},{name:'Detalle',rows:t.detail},{name:'Por temática',rows:t.topics},{name:'Global',rows:t.global}]);}
+    async importNamesFile(file){const name=(file?.name||'').toLowerCase();if(name.endsWith('.xlsx')){if(typeof DOMParser==='undefined')throw Error('XLSX requiere navegador');this.loadRoster(await rowsFromXlsx(await file.arrayBuffer()));}else{const txt=await rosterText(file);if(name.endsWith('.csv'))this.loadRoster(csvRows(txt));else this.setStudents(txt.split(/\r?\n/).map(x=>safeName(x)).filter(Boolean));}return this.state.students.length;}
+    mount(target){if(typeof document==='undefined')throw Error('La interfaz requiere navegador');const el=typeof target==='string'?document.querySelector(target):target;if(!el)throw Error('Contenedor no encontrado');this.host=el;this.shadow=el.shadowRoot||el.attachShadow({mode:'open'});this.render();return this;}
+    unmount(){if(this.shadow)this.shadow.innerHTML='';this.host=null;this.shadow=null;}
+
+    courseControls() {
+      if (!this.groups.size) return '';
+      return `<label>Curso <select id="course">${[...this.groups.keys()].map(group=>
+        `<option ${this.state.metadata.group===group?'selected':''}>${html(group)}</option>`).join('')}</select></label>`;
+    }
+    render(){if(!this.shadow)return;if(this._busy&&this.shadow.querySelector('.overlay:not([hidden])'))return;const s=this.state,summary=this.summary(),current=s.students.find(x=>x.id===s.currentStudentId),disabled=!s.enabled||!!s.endedAt||(this.options.canDraw&&!this.options.canDraw());
+      const opened=Array.from(this.shadow.querySelectorAll('details')).map(x=>x.open);this.shadow.innerHTML=`<style>
+      :host{display:block;color:var(--aula-text,#eaeedc);font:14px/1.45 system-ui,sans-serif;}*{box-sizing:border-box} .panel{background:var(--aula-green,#153e32);border:1px solid var(--aula-gold,#d6ae59);border-radius:14px;padding:14px;box-shadow:0 6px 20px #0002}h3{margin:0 0 8px;color:var(--aula-gold,#d6ae59);font-size:18px}h4{margin:12px 0 5px;color:var(--aula-gold,#d6ae59)}button,input,select{font:inherit}button{border:1px solid #c6a45e;background:#26594b;color:#fff;border-radius:7px;padding:7px 10px;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button:hover:not(:disabled){filter:brightness(1.13)}input,select{max-width:100%;border:1px solid #98a49a;border-radius:6px;padding:6px;background:#fff;color:#152720}input[type=checkbox]{accent-color:#d6ae59}.row{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:9px 0}.row>label{display:flex;align-items:center;gap:5px}label[hidden]{display:none}.row label:has(input[type=file]),.student{flex-wrap:wrap}.row input[type=file]{min-width:0}.row select{min-width:0}.muted{opacity:.79;font-size:12px}.selected{background:#275b4b;padding:9px;border-radius:8px}.selected strong{color:#ffe09b}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.scroll{max-height:220px;overflow:auto}.student{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff24;padding:4px 0;gap:8px}.student span{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;padding:5px;border-bottom:1px solid #ffffff30}th{color:var(--aula-gold,#d6ae59)}.tiny{padding:3px 6px;font-size:12px}.bad{border-color:#b77171} .overlay{position:fixed;inset:0;z-index:2147483640;background:#0009;display:grid;place-items:center}.overlay[hidden]{display:none}.slot{background:#133a2e;border:3px solid var(--aula-gold,#d6ae59);border-radius:18px;text-align:center;width:min(94vw,1100px);max-height:96dvh;overflow:auto;padding:clamp(12px,3vw,42px);overflow-wrap:anywhere;box-shadow:0 20px 70px #0009}
+      .slot h3{margin:0 0 0.5em;font-size:clamp(23px,4vw,54px);line-height:1.15;color:white}
+      .slot .hint,#stopDraw{font-size:clamp(18px,2.4vw,34px);line-height:1.3}
+      #stopDraw{margin-top:12px;padding:.4em 1em;background:#ffe1a1;color:#133a2e;font-weight:bold}
+      .reel{height:100%}
+      .window{height:clamp(76px,22dvh,210px);overflow:hidden;border:2px solid #e7c675;border-radius:8px;background:#fff7d4;color:#173b30;font-weight:800;font-size:clamp(32px,min(7vw,14dvh),108px);line-height:1.1;box-shadow:inset 0 0 12px #0003}.reel-item{height:100%;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}.hint{margin-top:9px;color:#ffe1a1}details{margin-top:12px}summary{cursor:pointer;color:var(--aula-gold,#d6ae59);font-weight:600}.success{color:#99edb4}.bar{height:1px;background:#ffffff30;margin:13px 0}.notice{font-size:12px;color:#ffdd91} .row>*{min-width:0;overflow-wrap:anywhere}.settings{grid-template-columns:minmax(0,1fr);position:fixed;inset:0;z-index:2147483639;background:#0008;display:grid;place-items:center;padding:12px}.settings[hidden]{display:none}.settings-body{background:var(--aula-green,#153e32);border:1px solid var(--aula-gold,#d6ae59);border-radius:14px;padding:18px;width:min(760px,100%);min-width:0;max-height:90vh;overflow:auto}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+      ${this.options.compact?'.panel{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:6px 10px;border-radius:10px}.panel>.row{margin:0}.panel h3{margin:0;font-size:15px}':''}
+      ${this.options.hostEvaluation?'#correct,#incorrect,#unanswered,#nonEvaluable,#nonEvaluable+span{display:none} label:has(#nonEvaluable){display:none}':''}
+      </style><section class="panel"><div class="row" style="justify-content:space-between"><h3>🎓 Modo aula <span class="muted">v${VERSION}</span></h3>${this.courseControls()}<label><input id="enabled" type="checkbox" ${s.enabled?'checked':''} ${s.endedAt?'disabled':''}> Activar</label></div>
+      <div class="row"><span aria-live="polite">${s.enabled?(this._busy?'Sorteando…':current?'Responde: <strong>'+html(current.name)+'</strong>':'Alumno por sortear'):'Modo aula desactivado'}</span><button id="quickDraw" ${disabled||this._busy?'disabled':''}>${current?'Volver a sortear':'Sortear'}</button><button id="settingsOpen">Gestionar aula</button></div>
+      <div class="settings" ${this._settingsOpen?'':'hidden'}><div class="settings-body" role="dialog" aria-modal="true" aria-label="Gestionar aula"><div class="row" style="justify-content:space-between"><h3>Gestionar aula</h3><button id="settingsClose">Cerrar</button></div>
+      <div class="row"><label>Excel maestro <input id="master" type="file" accept=".xlsx,.csv"></label>
+      <button id="clearDay">Borrar jornada</button></div>
+      <div class="muted">Nombre, Apellidos, Alias, Curso y Participa (Sí/No). El guardado y la exportación incluyen solo el curso activo.</div>
+      <div class="row"><label ${this.groups.size?"hidden":""}>Grupo <input id="group" value="${html(s.metadata.group)}" placeholder="3.º ESO A" size="12"></label><label>Actividad <input id="activity" value="${html(s.metadata.activity)}" size="16"></label></div>
+      <div class="row"><label>Sorteo <select id="selection"><option value="round" ${s.config.selection==='round'?'selected':''}>Sin repetición por ronda</option><option value="random" ${s.config.selection==='random'?'selected':''}>Aleatorio puro</option></select></label><label><input id="autoDraw" type="checkbox" ${s.config.autoDraw?'checked':''}> Sorteo automático</label><label>Parada <select id="stopMode"><option value="auto">Automática</option><option value="manual" ${s.config.manualStop?'selected':''}>Manual</option></select></label>
+      <label>Velocidad <select id="speed">${[['slow','Lenta'],['normal','Normal'],['fast','Rápida']].map(([value,label])=>`<option value="${value}" ${(s.config.speed||'normal')===value?'selected':''}>${label}</option>`).join('')}</select></label>
+      <button id="resetRound" class="tiny">Reiniciar ronda</button><label><input type="checkbox" id="sound" ${s.config.sound?'checked':''}> Sonido</label></div>
+      <div class="row"><label>Elección directa <select id="direct" ${disabled?'disabled':''}><option value="">Elige participante</option>${s.students.filter(eligible).map(x=>`<option value="${html(x.id)}">${html(x.name)}</option>`).join('')}</select></label>
+      <button id="choose" disabled>Asignar sin sorteo</button></div>
+      <div class="selected" aria-live="polite">${s.endedAt?'Sesión finalizada':current?'Responde: <strong>'+html(current.name)+'</strong>':'Alumno por sortear'}</div>
+      <div class="row"><button id="draw" ${disabled?'disabled':''}>🎰 ${current?'Volver a sortear':'Sortear alumno'}</button><button id="correct" ${disabled||!current||!s.question?'disabled':''}>✓ Acierto</button><button id="incorrect" ${disabled||!current||!s.question?'disabled':''}>✕ Error</button><button id="unanswered" ${disabled||!current||!s.question?'disabled':''}>— Sin responder</button><label><input id="nonEvaluable" type="checkbox"> No evaluable</label></div>
+      <div class="row"><label><input type="checkbox" id="showStats" ${s.config.showStatistics?'checked':''}> Mostrar estadísticas</label><button id="end" ${s.endedAt?'disabled':''}>Finalizar sesión</button><button id="newSession">Nueva sesión</button></div>
+      ${s.config.showStatistics?`<div class="grid"><div><h4>Estadísticas del grupo</h4><div>${summary.global.participated}/${summary.global.students} alumnos han participado</div><div>Evaluables: ${summary.global.evaluable}; aciertos: ${summary.global.correct}; errores: ${summary.global.incorrect}; sin responder: ${summary.global.unanswered}</div><div>Acierto: ${summary.global.percent===null?'Sin datos':summary.global.percent+' %'}</div></div><div><h4>Calificación orientativa</h4><label>Mínimo de respuestas <input id="minGrade" type="number" min="1" max="100" value="${s.config.minForGrade}" style="width:65px"></label><div class="muted">Porcentaje calculado solo sobre respuestas correctas e incorrectas. Sin nota hasta alcanzar el mínimo.</div></div></div><div class="scroll"><table><thead><tr><th>Alumno</th><th>Part.</th><th>✓</th><th>✕</th><th>—</th><th>%</th><th>Nota</th></tr></thead><tbody>${summary.students.map(x=>`<tr><td>${html(x.name)}</td><td>${x.participations}</td><td>${x.correct}</td><td>${x.incorrect}</td><td>${x.unanswered}</td><td>${x.percent===null?'—':x.percent.toFixed(1)}</td><td>${x.grade===null?'—':x.grade.toFixed(2)}</td></tr>`).join('')}</tbody></table></div>`:''}
+      <details><summary>Alumnado (${s.students.filter(x=>x.present).length} presentes de ${s.students.length})</summary><div class="row"><input id="newName" placeholder="Nombre y apellidos"><button id="add">Añadir</button><label class="tiny">Importar TXT, CSV o XLSX <input id="import" type="file" accept=".txt,.csv,.xlsx" style="max-width:190px"></label></div><div class="scroll">${s.students.map(x=>`<div class="student"><label><input type="checkbox" ${x.excluded&&!x.override?'disabled':''} data-present="${html(x.id)}" ${x.present?'checked':''}> <span>${html(x.name)}</span></label>${x.excluded?`<label><input type="checkbox" data-override="${html(x.id)}" ${x.override?'checked':''}> Habilitar por esta sesión</label>`:''}<button class="tiny" data-edit="${html(x.id)}">Editar</button></div>`).join('')}</div><div class="muted">Desmarca a quien esté ausente. Nombres duplicados se omiten al importar.</div></details>
+      <details><summary>Historial y rectificaciones (${s.events.length})</summary><div class="scroll"><table><thead><tr><th>Alumno / tema</th><th>Resultado</th><th>No eval.</th><th>Anular</th></tr></thead><tbody>${s.events.map(e=>`<tr><td>${html(s.students.find(x=>x.id===e.studentId)?.name||'?')}<div class="muted">${html(e.topic)} · ${html(e.app||s.metadata.app)}${e.manual?" · Directa":""} · ${html(e.questionId)}</div></td><td><select data-outcome="${html(e.id)}" ${s.endedAt?'disabled':''}>${[['correct','Acierto'],['incorrect','Error'],['unanswered','Sin responder']].map(([v,t])=>`<option value="${v}" ${v===e.outcome?'selected':''}>${t}</option>`).join('')}</select></td><td><input data-noneval="${html(e.id)}" type="checkbox" ${e.nonEvaluable?'checked':''} ${s.endedAt?'disabled':''}></td><td><input data-void="${html(e.id)}" type="checkbox" ${e.void?'checked':''} ${s.endedAt?'disabled':''}></td></tr>`).join('')}</tbody></table></div></details>
+      <div class="bar"></div><div class="row"><button id="csv">Exportar CSV</button><button id="xlsx">Exportar Excel</button><button id="save">Guardar sesión JSON</button><label class="tiny">Recuperar sesión <input id="load" type="file" accept=".json" style="max-width:165px"></label></div><div id="message" role="status" class="notice"></div><div class="muted">Todo se procesa en este navegador. No se guarda ni envía automáticamente.</div></div></div></section>
+      <div class="overlay" hidden aria-hidden="true"><div class="slot" role="dialog" aria-modal="true" aria-label="Sorteo de alumnado"><h3>🎰 ¿Quién responde?</h3><div class="window"><div class="reel"></div></div><button id="stopDraw" hidden>Parar ruleta</button><div class="hint">Sorteando…</div><span class="winner visually-hidden"></span></div></div>`;
+      this.shadow.querySelectorAll('details').forEach((x,i)=>x.open=!!opened[i]);const $=sel=>this.shadow.querySelector(sel),action=(sel,fn)=>$(sel)?.addEventListener('click',()=>{try{fn()}catch(e){this.message(e.message)}}),msg=e=>this.message(e.message);
+      $('#master').onchange = async e => {
+        try { const file=e.target.files[0]; if(!file)return; e.target.value="";
+          const rows=file.name.toLowerCase().endsWith('.xlsx')?await rowsFromXlsx(await file.arrayBuffer()):csvRows(await rosterText(file));
+          this.loadRoster(rows, true);
+        } catch(err){msg(err)}
+      };
+      $('#course')?.addEventListener('change',e=>{
+        if(this.state.question && this.state.enabled && !confirm('¿Cerrar la partida y cambiar de curso?'))return this.render();
+        this.selectGroup(e.target.value);
+      });
+      action('#clearDay',()=>{if(confirm('¿Borrar todos los cursos y resultados de esta jornada?'))this.leaveDay()});
+      $('#stopMode').onchange=e=>this.setConfig({manualStop:e.target.value==='manual'});
+      $('#speed').onchange=e=>this.setConfig({speed:e.target.value});
+      $('#direct').onchange=e=>$('#choose').disabled=!e.target.value;
+      action('#choose',()=>this.draw($('#direct').value));
+      this.shadow.querySelectorAll('[data-override]').forEach(x=>x.onchange=()=>this.setOverride(x.dataset.override,x.checked));
+      $('#autoDraw').addEventListener('change',e=>this.setConfig({autoDraw:e.target.checked}));$('#enabled').addEventListener('change',e=>this.enable(e.target.checked));$('#group').addEventListener('change',e=>this.setMetadata({group:e.target.value}));$('#activity').addEventListener('change',e=>this.setMetadata({activity:e.target.value}));$('#selection').addEventListener('change',e=>this.setConfig({selection:e.target.value}));$('#sound').addEventListener('change',e=>this.setConfig({sound:e.target.checked}));$('#showStats').addEventListener('change',e=>this.setConfig({showStatistics:e.target.checked}));$('#minGrade')?.addEventListener('change',e=>{try{this.setConfig({minForGrade:+e.target.value})}catch(err){msg(err)}});
+      action('#settingsOpen',()=>{this._settingsOpen=true;this.render()});action('#settingsClose',()=>{this._settingsOpen=false;this.render()});action('#quickDraw',()=>this.draw());action('#resetRound',()=>this.resetRound());action('#draw',()=>this.draw());for(let result of ['correct','incorrect','unanswered'])action('#'+result,()=>this.record(result,{nonEvaluable:$('#nonEvaluable').checked}));
+      action('#add',()=>this.addStudent($('#newName').value));$('#newName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();try{this.addStudent(e.target.value)}catch(err){msg(err)}}});
+      this.shadow.querySelectorAll('[data-present]').forEach(x=>x.addEventListener('change',e=>this.setPresent(x.dataset.present,e.target.checked)));
+      this.shadow.querySelectorAll('[data-edit]').forEach(x=>x.addEventListener('click',()=>{const s=this.state.students.find(a=>a.id===x.dataset.edit);const v=prompt('Editar nombre',s.name);if(v!==null)try{this.editStudent(s.id,v)}catch(e){msg(e)}}));
+      for(const [attr,key] of [['data-outcome','outcome'],['data-noneval','nonEvaluable'],['data-void','void']])this.shadow.querySelectorAll('['+attr+']').forEach(x=>x.addEventListener('change',e=>{try{this.updateEvent(x.getAttribute(attr),{[key]:key==='outcome'?e.target.value:e.target.checked})}catch(err){msg(err)}}));
+      $('#import').addEventListener('change',async e=>{try{if(this.state.events.length&&!confirm('Importar sustituirá el listado. Solo se permite antes de registrar resultados.'))return;await this.importNamesFile(e.target.files[0]);this.message('Alumnado importado')}catch(err){this.message(err.message)}});
+      action('#end',()=>{if(confirm('¿Finalizar sesión? Podrás exportarla, pero no editar más resultados.'))this.end()});action('#newSession',()=>{if(confirm('¿Crear una nueva sesión? Exporta antes la actual si deseas conservarla.'))this.newSession()});
+      action('#csv',()=>download('modo-aula-'+this.state.sessionId+'.csv',this.exportCSV(),'text/csv;charset=utf-8'));
+      action('#xlsx',()=>download('modo-aula-'+this.state.sessionId+'.xlsx',this.exportXLSX()));
+      action('#save',()=>download('modo-aula-sesion-'+this.state.sessionId+'.json',this.serialize(),'application/json'));
+      $('#load').addEventListener('change',async e=>{try{const text=await e.target.files[0].text();if(confirm('¿Sustituir la sesión actual por la guardada?'))this.restore(text)}catch(err){this.message(err.message)}});
+    }
+    message(s){const el=this.shadow?.querySelector('#message');if(el)el.textContent=s;}
+  }
+  // Optional host integration. A game can end without ending the classroom session.
+  function projectFeedback(feedback, next, correct) {
+    // Mover el contenido original conserva fórmulas, dibujos y estilos sin duplicar identificadores.
+    const dialog = document.createElement('dialog');
+    dialog.className = 'aulaProjection';
+    dialog.setAttribute('aria-label', correct ? 'Respuesta correcta' : 'Respuesta incorrecta');
+    dialog.innerHTML = `<style>
+      dialog.aulaProjection{width:min(94vw,1280px);max-width:96vw;max-height:92dvh;box-sizing:border-box;
+        padding:clamp(12px,2vw,32px);border:0;border-top:9px solid ${correct?'#307348':'#b65620'};
+        border-radius:20px;background:#fffef6;color:#18392c;box-shadow:0 20px 70px #0006}
+      dialog.aulaProjection[open]{display:flex;flex-direction:column;gap:16px}
+      .aulaProjection::backdrop{background:#071d19bd}
+      .aulaProjection .aulaExplanation{font-size:clamp(21px,2.6vw,42px);line-height:1.45;overflow:auto;overflow-wrap:anywhere}
+      .aulaProjection .aulaExplanation :is(b,strong):first-child{font-size:1.15em}
+      .aulaProjection .aulaButtons{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+      .aulaProjection .aulaButtons button{font-size:clamp(18px,1.9vw,30px);font-weight:700;
+        padding:.45em .85em;border:1px solid #26594b;border-radius:10px;background:#26594b;color:white;cursor:pointer}
+      .aulaProjection .aulaButtons button:first-child{background:white;color:#26594b}
+    </style>
+    <div class="aulaExplanation" tabindex="0"></div>
+    <div class="aulaButtons"><button type="button" autofocus>Cerrar</button><button type="button"></button></div>`;
+    const [dismiss, proceed] = dialog.querySelectorAll('button');
+    proceed.textContent = next.textContent;
+    dismiss.onclick = () => dialog.close();
+    proceed.onclick = () => dialog.close('advance');
+    dialog.onclose = () => {
+      dialog.replaceWith(feedback);
+      next.focus({preventScroll:true});
+      if (dialog.returnValue === 'advance') next.click();
+    };
+    feedback.replaceWith(dialog);
+    dialog.querySelector('.aulaExplanation').append(feedback);
+    dialog.showModal();
+  }
+
+  function connectQuiz({metadata, mount, skip, status, lock, advance, finish, clearDraft, feedback, next}) {
+    let pending = null;
+    const active = () => aula.state.enabled && !aula.state.endedAt;
+    const aula = new Aula({
+      metadata, compact:true, hostEvaluation:true, autoDraw:false,
+      canDraw: () => !!pending,
+      beforeEnd() {
+        if (aula.isDrawing()) throw Error('Espera al final del sorteo');
+        close();
+        finish();
+      },
+      onChange({type}) {
+        if (type === 'draw') clearDraft?.();
+        if (['enabled','restore','newSession','group'].includes(type)) {
+          if (pending) clearDraft?.();
+          if (!aula.state.endedAt) assign();
+        }
+        sync();
+      }
+    });
+    function turn() {
+      const t = aula.currentTurn();
+      if (!pending || !t || t.questionId !== pending.id || aula.isDrawing()) return null;
+      return aula.state.students.some(s => s.id === t.studentId && eligible(s)) ? t : null;
+    }
+    function sync() {
+      const waiting = active() && !!pending;
+      const ready = !!turn();
+      skip.hidden = status.hidden = !waiting;
+      skip.disabled = !ready;
+      status.textContent = aula.isDrawing() ? 'Sorteando alumno…' :
+        ready ? 'El alumno seleccionado ya puede responder.' : 'Pulsa «Sortear» para elegir quién responde.';
+      if (pending) lock(waiting && !ready, aula.isDrawing());
+    }
+    function assign() {
+      const q = active() ? pending : null;
+      const draw = !!q && aula.state.config.autoDraw && aula.state.students.some(eligible);
+      aula.setQuestion(q, {draw});
+    }
+    function question(q) {
+      if (pending?.id === q.id) return;
+      close();
+      pending = q;
+      if (active()) assign();
+      sync();
+    }
+    function answer(id, resultado, respuesta = '') {
+      if (!pending || pending.id !== id || aula.isDrawing()) return false;
+      const t = turn();
+      if (active() && !t) return false;
+      pending = null;
+      if (active()) {
+        aula.registrarResultado({turnId:t.id, resultado, respuesta});
+        // El simulador termina de pintar la explicación y el botón en este mismo turno.
+        if (feedback && next && resultado !== 'unanswered') queueMicrotask(() => {
+          if (active() && !pending && feedback.isConnected && !next.hidden && !next.disabled)
+            projectFeedback(feedback, next, resultado === 'correct');
+        });
+      }
+      sync();
+      return true;
+    }
+    function close() {
+      if (pending && active() && turn()) answer(pending.id, 'unanswered');
+      pending = null;
+      if (active()) aula.setQuestion(null, {draw:false});
+      sync();
+    }
+    skip.addEventListener('click', () => {
+      if (active() && pending && answer(pending.id, 'unanswered')) advance();
+    });
+    // Opt-in portal journeys keep just one live laboratory and no browser storage.
+    if (window.parent !== window && location.protocol !== 'file:') {
+      try {
+        if (window.parent.location.origin === location.origin)
+          window.parent.jmbJourney?.attach(window, aula, close);
+      } catch { /* An unrelated embedding page has no access to the session. */ }
+    }
+    window.addEventListener('jmb:volver', event => {
+      if (aula.isDrawing() || ((aula.state.students.length || aula.groups.size) &&
+          !confirm('Al volver se cerrará la sesión local. ¿Has guardado los datos que quieres conservar?')))
+        event.preventDefault();
+    });
+    aula.mount(mount);
+    sync();
+    return {aula, question, answer, close, canAnswer: () => !!pending && (!active() || !!turn())};
+  }
+  return {version:VERSION,connectQuiz,create:opts=>new Aula(opts),Aula,utils:{csvRows,namesFromRows,summarize,xlsxBlob,namesFromXlsx}};
+});
+</script><script>"use strict";
+// Coeficientes en orden creciente. Racionales reducidos con denominador positivo.
+function rat(n, d = 1n) {
+  n = BigInt(n);
+  d = BigInt(d);
+  if (!d) throw Error("El denominador no puede ser cero.");
+  if (d < 0n) {
+    n = -n;
+    d = -d;
+  }
+  let a = n < 0n ? -n : n,
+    b = d;
+  while (b) [a, b] = [b, a % b];
+  return { n: n / a, d: d / a };
+}
+const Z = rat(0),
+  U = rat(1),
+  add = (a, b) => rat(a.n * b.d + b.n * a.d, a.d * b.d),
+  neg = (a) => rat(-a.n, a.d),
+  mul = (a, b) => rat(a.n * b.n, a.d * b.d),
+  div = (a, b) => rat(a.n * b.d, a.d * b.n),
+  eq = (a, b) => a.n === b.n && a.d === b.d;
+function trim(p) {
+  while (p.length > 1 && !p.at(-1).n) p.pop();
+  return p;
+}
+function parse(s) {
+  s = s
+    .toLowerCase()
+    .replace(/[−–]/g, "-")
+    .replace(/,/g, ".")
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (c) => "^" + "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c))
+    .trim();
+  if (/\d\s+\d/.test(s)) throw Error("Separa los términos con + o −.");
+  s = s.replace(/\s/g, "");
+  if (!s || s.length > 150)
+    throw Error("Escribe un polinomio de hasta 150 caracteres.");
+  let p = [Z];
+  while (s) {
+    let m =
+      /^([+-]?)(?:(\d{1,12})(?:\.(\d{1,8})|\/(\d{1,12}))?)?(x(?:\^([0-8]))?)?(?=$|[+-])/.exec(
+        s,
+      );
+    if (!m || (!m[2] && !m[5]))
+      throw Error("Usa términos como 3x², −x o 1/2 y potencias de 0 a 8.");
+    let a = rat(
+      BigInt((m[2] || "1") + (m[3] || "")) * (m[1] == "-" ? -1n : 1n),
+      m[4] || 10n ** BigInt(m[3]?.length || 0),
+    );
+    let i = m[5] ? Number(m[6] ?? 1) : 0;
+    while (p.length <= i) p.push(Z);
+    p[i] = add(p[i], a);
+    s = s.slice(m[0].length);
+  }
+  return trim(p);
+}
+function solve(P, D) {
+  if (!D.at(-1).n) throw Error("El divisor no puede ser cero.");
+  let R = P.slice(),
+    Q = Array(Math.max(1, P.length - D.length + 1)).fill(Z),
+    steps = [];
+  while (R.length >= D.length && R.at(-1).n) {
+    let i = R.length - D.length,
+      a = div(R.at(-1), D.at(-1)),
+      B = Array(i)
+        .fill(Z)
+        .concat(D.map((c) => mul(c, a)));
+    Q[i] = a;
+    let next = trim(R.map((v, j) => add(v, neg(B[j]))));
+    steps.push({ R, B, next, i, a });
+    R = next;
+  }
+  return { P, D, Q, R, steps };
+}
+const same = (p, q) => p.length === q.length && p.every((a, i) => eq(a, q[i]));
+const power = (i) => (i ? "x" + (i === 1 ? "" : "⁰¹²³⁴⁵⁶⁷⁸⁹"[i]) : "");
+function num(a, html = true) {
+  let n = String(a.n < 0n ? -a.n : a.n);
+  return (
+    (a.n < 0n ? "−" : "") +
+    (a.d === 1n
+      ? n
+      : html
+        ? '<span class="frac"><span>' +
+          n +
+          "</span><span>" +
+          a.d +
+          "</span></span>"
+        : n + "/" + a.d)
+  );
+}
+function term(a, i, first = true, h = true) {
+  let abs = a.n < 0n ? neg(a) : a;
+  return (
+    (a.n < 0n ? (first ? "−" : " − ") : first ? "" : " + ") +
+    (i && eq(abs, U) ? "" : num(abs, h)) +
+    power(i)
+  );
+}
+function poly(p, h = true) {
+  return (
+    p
+      .map((a, i) => (a.n ? term(a, i, i === p.length - 1, h) : ""))
+      .reverse()
+      .join("") || "0"
+  );
+}
+const plain = (p) => poly(p, false);
+function synthetic({ P, D }) {
+  if (D.length !== 2 || !eq(D[1], U) || P.length < 2)
+    throw Error(
+      "Ruffini requiere un dividendo de grado ≥ 1 y un divisor de la forma x − a.",
+    );
+  let a = neg(D[0]),
+    top = P.slice().reverse(),
+    bottom = [top[0]],
+    mid = [Z];
+  for (let c of top.slice(1)) {
+    mid.push(mul(a, bottom.at(-1)));
+    bottom.push(add(c, mid.at(-1)));
+  }
+  return { a, top, mid, bottom };
+}
+if (typeof module !== "undefined")
+  module.exports = { parse, solve, synthetic, rat, plain, same, add, mul, Z };
+</script><script>const $ = (id) => document.getElementById(id),
+  put = (id, v) => ($(id).innerHTML = v);
+const formula = (s) => '<div class="formula">' + s + "</div>",
+  math = (s) => '<span class="math">' + s + "</span>",
+  wrap = (s) => "(" + s + ")";
+const pages = ["lab", "learn", "play", "sheets", "prefs"];
+function page(i) {
+  pages.forEach((v, j) => {
+    $(v).hidden = i !== j;
+    $("tabs").children[j].classList.toggle("active", i === j);
+  });
+}
+["Explorar", "Aprender", "Jugar", "Ejercicios", "Ajustes"].forEach((t, i) => {
+  let b = document.createElement("button");
+  b.textContent = t;
+  b.onclick = () => page(i);
+  $("tabs").append(b);
+});
+page(0);
+function modal(html) {
+  put("content", html);
+  $("modal").showModal();
+}
+$("full").onclick = () =>
+  document.fullscreenElement
+    ? document.exitFullscreen()
+    : document.documentElement.requestFullscreen();
+$("home").onclick = () => {
+  let back;
+  try {
+    if (window.parent !== window)
+      back = window.parent.jmbJourney?.navigation(window);
+  } catch {}
+  if (back) return back();
+  if (!window.dispatchEvent(new Event("jmb:volver", { cancelable: true })))
+    return;
+  if (document.body.dataset.portable)
+    modal(
+      '<h2>Matemáticas · 3.º ESO</h2><p>3.2 · Álgebra</p><button class="primary" onclick="page(0);document.getElementById(\'modal\').close()">División de polinomios</button>',
+    );
+  else location.href = "../../../index.html";
+};
+let prefs = {};
+try {
+  prefs = JSON.parse(localStorage.getItem("jmb-mate-v1")) || {};
+} catch {}
+const keys = ["center", "subtitle", "styleSel", "theme"];
+function settings() {
+  for (let k of keys) if (prefs[k]) $(k).value = prefs[k];
+  $("motion").checked = !!prefs.motion;
+  $("school").textContent = prefs.center || "Matemáticas · 3.º ESO";
+  $("sub").textContent = prefs.subtitle || "3.2　Álgebra";
+  $("logo").hidden = !prefs.logo;
+  if (prefs.logo) $("logo").src = prefs.logo;
+  document.body.className =
+    (prefs.styleSel === "Clásico" ? "classic " : "") +
+    (prefs.motion ? "still" : "");
+  let colors = {
+    Océano: ["#14344a", "#135979", "#e0eff5"],
+    Ciruela: ["#422044", "#733f6d", "#f2e6f4"],
+  }[prefs.theme];
+  ["ink", "green", "pale"].forEach((k, i) =>
+    document.documentElement.style.setProperty("--" + k, colors?.[i] || ""),
+  );
+}
+settings();
+$("file").onchange = () => {
+  let f = $("file").files[0];
+  if (!f) return;
+  if (f.size > 800000 || !["image/png", "image/jpeg"].includes(f.type))
+    return put("notice", "Selecciona un PNG o JPG de hasta 800 kB.");
+  let r = new FileReader();
+  r.onload = () => {
+    prefs.logo = r.result;
+    put("notice", "Logo listo para guardar.");
+  };
+  r.readAsDataURL(f);
+};
+$("remove").onclick = () => {
+  prefs.logo = "";
+  $("file").value = "";
+  $("logo").hidden = true;
+};
+$("save").onclick = () => {
+  keys.forEach((k) => (prefs[k] = $(k).value));
+  prefs.motion = $("motion").checked;
+  settings();
+  try {
+    localStorage.setItem("jmb-mate-v1", JSON.stringify(prefs));
+    put("notice", "Ajustes guardados en este navegador.");
+  } catch {
+    put("notice", "Ajustes aplicados solo en esta sesión.");
+  }
+};
+const examples = [
+  ["4x³ + 2x² + 5", "2x² − 3x + 2"],
+  ["2x³ + 3x² + 5", "x + 2"],
+  ["x⁴ − 1", "x − 1"],
+  ["6x³ − 9x²", "3x"],
+  ["x² + 1", "2x − 1"],
+  ["x − 1", "x² + 3"],
+];
+let current,
+  step = 0,
+  ruff = false;
+function load(P, D, r = false) {
+  let v = solve(P, D);
+  if (r) synthetic(v);
+  current = v;
+  ruff = r;
+  step = 0;
+  $("all").open = false;
+  render();
+}
+function example(i) {
+  load(...examples[i].map(parse), i === 1);
+}
+function edit(msg = "") {
+  modal(
+    '<h2>Editar división</h2><form id="change"><label>Dividendo<input required id="p"></label><p><label>Divisor<input required id="d"></label></p><p>Usa x^3 o x³, fracciones como 2/3 y decimales con coma. Grado máximo 8. Escribe sin paréntesis.</p><p class="bad" id="warning">' +
+      msg +
+      '</p><button class="primary">Aplicar</button></form><h3>Ejemplos</h3><div class="row">' +
+      examples
+        .map(
+          ([p, d], i) =>
+            '<button data-ex="' +
+            i +
+            '">' +
+            wrap(p) +
+            " : " +
+            wrap(d) +
+            "</button>",
+        )
+        .join("") +
+      "</div>",
+  );
+  $("p").value = plain(current.P);
+  $("d").value = plain(current.D);
+  document.querySelectorAll("[data-ex]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        example(+b.dataset.ex);
+        $("modal").close();
+      }),
+  );
+  $("change").onsubmit = (e) => {
+    e.preventDefault();
+    try {
+      let p = parse($("p").value),
+        d = parse($("d").value);
+      load(p, d, ruff && d.length === 2 && eq(d[1], U) && p.length > 1);
+      $("modal").close();
+    } catch (err) {
+      $("warning").textContent = err.message;
+    }
+  };
+}
+function finalText({ P, D, Q, R }) {
+  return (
+    math(
+      poly(P) +
+        " = " +
+        wrap(poly(D)) +
+        " · " +
+        wrap(poly(Q)) +
+        " + " +
+        wrap(poly(R)),
+    ) +
+    "<p>" +
+    (!R.at(-1).n
+      ? "El resto es cero. La división es exacta."
+      : "El grado del resto (" +
+        (R.length - 1) +
+        ") es menor que el del divisor (" +
+        (D.length - 1) +
+        "). Terminamos.") +
+    "</p>"
+  );
+}
+function solution(v, r = false) {
+  let { P, D, Q, R, steps } = v,
+    s = "";
+  if (r) {
+    let { a, top, mid, bottom } = synthetic(v);
+    s = "Usa a = " + math(num(a)) + ". Baja " + math(num(top[0])) + ". ";
+    s +=
+      'Multiplica por a y suma en cada columna.<div style="overflow:auto">' +
+      ruffDiagram(v, 2 * P.length) +
+      "</div>El último número es el resto. Los anteriores forman el cociente.";
+  } else
+    s =
+      steps
+        .map(
+          ({ R, B, next, i, a }, j) =>
+            "<p><b>" +
+            (j + 1) +
+            ".</b> Divide " +
+            math(
+              wrap(term(R.at(-1), R.length - 1)) +
+                " : " +
+                wrap(term(D.at(-1), D.length - 1)) +
+                " = " +
+                term(a, i),
+            ) +
+            ". Multiplica por el divisor y resta " +
+            math(wrap(poly(R)) + " − " + wrap(poly(B)) + " = " + poly(next)) +
+            ".</p>",
+        )
+        .join("") ||
+      "El dividendo es cero o tiene grado menor que el divisor. El cociente es cero.";
+  return (
+    s +
+    "<p><b>Cociente</b>　" +
+    math(poly(Q)) +
+    "　<b>Resto</b>　" +
+    math(poly(R)) +
+    "</p>" +
+    finalText(v)
+  );
+}
+function longDiagram(v, t) {
+  let { P, D, Q, steps } = v,
+    rows = [],
+    right = 0;
+  function row(p, hot, minus = false) {
+    let cells = "";
+    for (let i = P.length - 1; i >= 0; i--) {
+      let a = p[i],
+        show =
+          a && (a.n || i === p.length - 1 || ($("zeros").checked && !minus));
+      cells +=
+        '<td class="' +
+        (minus ? "under blue " : "") +
+        (hot ? "hot" : "") +
+        '">' +
+        (show ? term(a, i, i === p.length - 1) : "") +
+        "</td>";
+    }
+    rows.push(cells);
+  }
+  row(P, t === 0);
+  steps.forEach(({ B, next }, j) => {
+    if (t >= 3 * j + 1) right++;
+    if (t >= 3 * j + 2) row(B.map(neg), t === 3 * j + 2, true);
+    if (t >= 3 * j + 3) row(next, t === 3 * j + 3);
+  });
+  if (rows.length === 1) rows.push('<td colspan="' + P.length + '"></td>');
+  let q = right
+    ? poly(Q.map((a, i) => (i >= steps[right - 1].i ? a : Z)))
+    : steps.length
+      ? "…"
+      : "0";
+  return (
+    '<table aria-label="División clásica">' +
+    rows
+      .map(
+        (s, i) =>
+          "<tr>" +
+          s +
+          (i === 0
+            ? '<td class="bar under">' + poly(D) + "</td>"
+            : i === 1
+              ? '<td class="bar ' +
+                (t % 3 === 1 ? "hot" : "") +
+                '">' +
+                q +
+                "</td>"
+              : "") +
+          "</tr>",
+      )
+      .join("") +
+    "</table>"
+  );
+}
+function ruffDiagram(v, t) {
+  let { a, top, mid, bottom } = synthetic(v);
+  return (
+    '<table aria-label="Tabla de Ruffini">' +
+    [top, mid, bottom]
+      .map(
+        (p, j) =>
+          '<tr><td class="' +
+          (j === 1 ? "under hot" : "") +
+          '">' +
+          (j === 1 ? num(a) : "") +
+          "</td>" +
+          p
+            .map((c, i) => {
+              let at = j === 0 ? 0 : 2 * i + j - 1;
+              return (
+                '<td class="' +
+                (i === 0 ? "bar " : "") +
+                (j === 1 ? "under blue " : "") +
+                (at === t && j ? "hot " : "") +
+                (j === 2 && i === p.length - 1 ? "bar" : "") +
+                '">' +
+                (at <= t && !(i === 0 && j === 1) ? num(c) : "·") +
+                "</td>"
+              );
+            })
+            .join("") +
+          "</tr>",
+      )
+      .join("") +
+    "</table>"
+  );
+}
+function render() {
+  let v = current,
+    { P, D, Q, R, steps } = v,
+    t = step,
+    n = ruff ? 2 * P.length : steps.length * 3 + 1,
+    done = t === n;
+  let title = "Ordena los términos",
+    desc =
+      "Coloca las potencias de mayor a menor. Deja una columna para cada grado que falte.",
+    f = wrap(poly(P)) + " : " + wrap(poly(D));
+  if (!ruff && !steps.length) {
+    title = "Compara los grados";
+    desc =
+      "El dividendo es cero o tiene grado menor que el divisor. El cociente es cero y el resto es el dividendo.";
+  }
+  if (ruff) {
+    let { a, top, mid, bottom } = synthetic(v),
+      i = Math.floor(t / 2);
+    title = "Prepara la tabla";
+    desc =
+      "Escribe los coeficientes, incluidos los ceros. A la izquierda va el valor que anula el divisor.";
+    f = poly(D) + " = 0　⇒　x = " + num(a);
+    if (t === 1) {
+      title = "Baja el primer coeficiente";
+      desc = "Será el coeficiente principal del cociente.";
+      f = num(top[0]);
+    } else if (t && !done) {
+      if (t % 2 === 0) {
+        title = "Multiplica";
+        desc =
+          "Multiplica el último número de abajo por el de la izquierda. Escribe el producto en la columna siguiente.";
+        f =
+          wrap(num(bottom[i - 1])) + " · " + wrap(num(a)) + " = " + num(mid[i]);
+      } else {
+        title = "Suma la columna";
+        desc =
+          i === P.length - 1
+            ? "Esta última suma da el resto."
+            : "El resultado es otro coeficiente del cociente.";
+        f = num(top[i]) + " + " + wrap(num(mid[i])) + " = " + num(bottom[i]);
+      }
+    }
+  } else if (t && !done) {
+    let { R: B, B: M, next, i, a } = steps[Math.floor((t - 1) / 3)];
+    if (t % 3 === 1) {
+      title = "Divide los primeros términos";
+      desc =
+        "Divide los coeficientes y resta los exponentes. Anota el término en el cociente.";
+      f =
+        wrap(term(B.at(-1), B.length - 1)) +
+        " : " +
+        wrap(term(D.at(-1), D.length - 1)) +
+        " = " +
+        term(a, i);
+    }
+    if (t % 3 === 2) {
+      title = "Multiplica y cambia los signos";
+      desc =
+        "Multiplica por todo el divisor. En azul aparece el opuesto del producto para poder sumarlo.";
+      f = wrap(term(a, i)) + " · " + wrap(poly(D)) + " = " + poly(M);
+    }
+    if (t % 3 === 0) {
+      title = "Suma por columnas";
+      desc =
+        "El término de mayor grado se cancela. Conserva todos los demás, incluidos los que no han cambiado.";
+      f = wrap(poly(B)) + " − " + wrap(poly(M)) + " = " + poly(next);
+    }
+  }
+  if (done) {
+    title = "Comprueba la división";
+    desc =
+      "Multiplica el divisor por el cociente y suma el resto. Recuperas el dividendo.";
+    f = "D = d · C + R";
+  }
+  $("operation").hidden = !ruff;
+  put("operation", wrap(poly(P)) + " : " + wrap(poly(D)));
+  put("diagram", ruff ? ruffDiagram(v, t) : longDiagram(v, t));
+  put("caption", ruff ? "Tabla de Ruffini" : "División en caja");
+  $("zeros").parentNode.hidden = ruff;
+  $("long").className = ruff ? "" : "active";
+  $("ruff").className = ruff ? "active" : "";
+  put("counter", "Paso " + (t + 1) + " de " + (n + 1));
+  put("track", '<div style="width:' + (100 * (t + 1)) / (n + 1) + '%"></div>');
+  put(
+    "explain",
+    "<h2>" +
+      title +
+      "</h2>" +
+      ($("level").selectedIndex ? "" : "<p>" + desc + "</p>") +
+      formula(f) +
+      (done ? finalText(v) : ""),
+  );
+  put(
+    "results",
+    [Q, R]
+      .map(
+        (p, i) =>
+          "<div><b>" +
+          ["Cociente", "Resto"][i] +
+          '</b><div class="math">' +
+          (done ? poly(p) : "…") +
+          "</div></div>",
+      )
+      .join(""),
+  );
+  $("prev").disabled = !t;
+  put("next", done ? "Volver al inicio" : "Paso siguiente →");
+  $("next").onclick = () => {
+    step = done ? 0 : t + 1;
+    render();
+  };
+  $("end").hidden = done;
+  $("end").onclick = () => {
+    step = n;
+    render();
+    $("all").open = true;
+  };
+  put(
+    "detail",
+    solution(v, ruff) +
+      "<h3>Como suma de un polinomio y una fracción</h3>" +
+      formula(
+        '<span class="frac"><span>' +
+          poly(P) +
+          "</span><span>" +
+          poly(D) +
+          "</span></span> = " +
+          poly(Q) +
+          (R.at(-1).n
+            ? ' + <span class="frac"><span>' +
+              poly(R) +
+              "</span><span>" +
+              poly(D) +
+              "</span></span>"
+            : ""),
+      ) +
+      "Válido donde " +
+      math(poly(D) + " ≠ 0") +
+      ".",
+  );
+}
+$("prev").onclick = () => {
+  step--;
+  render();
+};
+$("level").onchange = $("zeros").onchange = render;
+$("edit").onclick = () => edit();
+$("reset").onclick = () => {
+  step = 0;
+  $("all").open = false;
+  page(0);
+  render();
+};
+$("long").onclick = () => load(current.P, current.D);
+$("ruff").onclick = () => {
+  try {
+    load(current.P, current.D, true);
+  } catch {
+    modal(
+      '<h2>¿Podemos usar Ruffini?</h2><p>En esta tabla el divisor debe tener la forma x − a y el dividendo debe tener grado al menos 1. Puedes cambiar la división o probar un ejemplo.</p><button id="custom">Editar división</button> <button class="primary" id="try">Usar ejemplo con x + 2</button>',
+    );
+    $("try").onclick = () => {
+      $("modal").close();
+      example(1);
+    };
+    $("custom").onclick = () => {
+      $("modal").close();
+      edit("Escribe un divisor como x − 3 y después pulsa Ruffini.");
+    };
+  }
+};
+$("random").onclick = () => {
+  let v = generate(ruff ? "Ruffini" : "Clásica", 1, true);
+  load(v.P, v.D, ruff);
+};
+example(0);
+const notes =
+  "<h3>División en caja</h3>Ordena y completa los huecos con ceros. Divide los términos principales, multiplica por todo el divisor y resta el producto completo. Repite hasta que el resto sea cero o de grado menor que el divisor." +
+  formula("D(x) = d(x) · C(x) + R(x)") +
+  "<h3>Regla de Ruffini</h3>Para dividir entre x − a, coloca a a la izquierda. Si el divisor es x + 3, usa −3. Baja el primer coeficiente, multiplica por a y suma en la columna siguiente. El último número es R y los anteriores son los coeficientes de C.<h3>Teorema del resto</h3>Al sustituir x por a en la igualdad anterior, el producto se anula. Así, R = D(a). Si R = 0, x − a es factor del dividendo.";
+put(
+  "notes",
+  "<h2>¿Qué significa dividir?</h2>Buscamos cuántas veces cabe un polinomio en otro y qué sobra. El divisor debe ser distinto de cero." +
+    notes +
+    "<h3>Ejemplo con un término ausente</h3>" +
+    formula("(x³ − 1) : (x − 1)") +
+    solution(solve(parse("x³-1"), parse("x-1")), true) +
+    "<p>Al escribir D(x)/d(x) = C(x) + R(x)/d(x), excluye los valores que anulan d(x).</p>",
+);
+</script><script>const pick = (a) => a[Math.floor(Math.random() * a.length)];
+function generate(
+  method,
+  difficulty,
+  negative,
+  type = "Enteros",
+  exact = false,
+) {
+  const int = () => 1 + Math.floor(Math.random() * [3, 5, 7][difficulty]);
+  const coefficient = (fraction = false) =>
+    rat(
+      int() * (negative ? pick([-1, 1]) : 1),
+      fraction && type !== "Enteros"
+        ? type === "Decimales"
+          ? 10
+          : pick([2, 3, 4])
+        : 1,
+    );
+  let degree = method === "Ruffini" ? 1 : difficulty === 0 ? 1 : pick([1, 2]),
+    D = Array.from({ length: degree }, () => coefficient());
+  D.push(method === "Ruffini" || difficulty === 0 ? U : rat(pick([1, 2, 3])));
+  let Q = Array.from(
+    { length: 2 + Math.floor(Math.random() * (difficulty + 1)) },
+    (_, i) => coefficient(i === 0),
+  );
+  let P = Array(Q.length + degree).fill(Z);
+  D.forEach((a, i) =>
+    Q.forEach((b, j) => (P[i + j] = add(P[i + j], mul(a, b)))),
+  );
+  if (!exact && Math.random() < 0.65) P[0] = add(P[0], coefficient());
+  return { ...solve(P, D), method, type };
+}
+function select(id, label, opts) {
+  return (
+    "<label>" +
+    label +
+    '<select id="' +
+    id +
+    '">' +
+    opts.map((x) => "<option>" + x + "</option>").join("") +
+    "</select></label>"
+  );
+}
+function config(id) {
+  const sheet = id === "s";
+  return (
+    "<h2>" +
+    (sheet ? "Ficha de ejercicios" : "Prepara tu partida") +
+    '</h2><div class="fields">' +
+    select(id + "method", "Método", ["Mixto", "Clásica", "Ruffini"]) +
+    select(id + "target", "Calcula", [
+      "Cociente y resto",
+      "Solo el resto",
+      "Solo el cociente",
+      "¿Es exacta?",
+      "Variado",
+    ]) +
+    select(id + "difficulty", "Dificultad", ["Inicial", "Media", "Avanzada"]) +
+    select(id + "number", "Cantidad", [5, 3, 8, 10, 15, 20]) +
+    select(id + "type", "Coeficientes", [
+      "Enteros",
+      "Fracciones",
+      "Decimales",
+    ]) +
+    select(id + "aid", "Ayuda", [
+      "Material de consulta",
+      "Guiada",
+      "Sin ayudas",
+    ]) +
+    '<label><input id="' +
+    id +
+    'neg" type="checkbox" checked> Permitir negativos en los datos</label><label><input id="' +
+    id +
+    'exact" type="checkbox"> Solo divisiones exactas</label>' +
+    (sheet
+      ? select("space", "Espacio para resolver", ["Medio", "Amplio", "Breve"]) +
+        '<label><input id="template" type="checkbox"> Incluir esquema de trabajo</label>'
+      : '<label><input id="timer" type="checkbox"> Cronómetro</label>') +
+    '</div><button class="primary" id="' +
+    id +
+    'start">' +
+    (sheet ? "Generar ficha" : "Empezar partida →") +
+    '</button><p id="' +
+    id +
+    'error" role="alert"></p>'
+  );
+}
+put("config", config("g"));
+put("sheetconfig", config("s"));
+function batch(id) {
+  let list = [],
+    seen = new Set(),
+    target = $(id + "target").selectedIndex,
+    exact = $(id + "exact").checked;
+  if (exact && target === 3) {
+    put(
+      id + "error",
+      "Desmarca «Solo divisiones exactas» para practicar esta pregunta.",
+    );
+    return null;
+  }
+  put(id + "error", "");
+  for (
+    let tries = 0;
+    list.length < +$(id + "number").value && tries < 3000;
+    tries++
+  ) {
+    let m = $(id + "method").value;
+    let v = generate(
+      m === "Mixto" ? pick(["Clásica", "Ruffini"]) : m,
+      $(id + "difficulty").selectedIndex,
+      $(id + "neg").checked,
+      $(id + "type").value,
+      exact,
+    );
+    let key = plain(v.P) + "|" + plain(v.D);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    v.target = target === 4 ? pick(exact ? [0, 2] : [0, 1, 2, 3]) : target;
+    v.aid = $(id + "aid").selectedIndex;
+    list.push(v);
+  }
+  return list;
+}
+function decimal(p) {
+  return poly(p).replace(
+    /<span class="frac"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,
+    (_, n, d) => String(Number(n) / Number(d)).replace(".", ","),
+  );
+}
+function statement(v) {
+  let show = v.type === "Decimales" ? decimal : poly;
+  return (
+    "<b>" +
+    v.method +
+    " · </b>" +
+    [
+      "Halla el cociente y el resto.",
+      "Halla el resto.",
+      "Halla el cociente.",
+      "¿Es exacta la división?",
+    ][v.target] +
+    " " +
+    math(wrap(show(v.P)) + " : " + wrap(show(v.D)))
+  );
+}
+const hint = (v) =>
+  v.method === "Ruffini"
+    ? "Busca el número que anula el divisor y baja el primer coeficiente. Conserva los ceros intermedios."
+    : "Divide los términos de mayor grado. Recuerda restar el producto entero, también los términos negativos.";
+let set, index, hits, skips, session, timer;
+function ask() {
+  let v = set[index];
+  if (!v) return finish();
+  put(
+    "score",
+    "Reto " + (index + 1) + " de " + set.length + "　·　" + hits + " aciertos",
+  );
+  put(
+    "question",
+    '<div class="formula">' +
+      statement(v) +
+      "</div>" +
+      (v.aid === 1 ? "<p>" + hint(v) + "</p>" : ""),
+  );
+  put(
+    "fields",
+    v.target === 3
+      ? '<label>Respuesta<select required id="yes"><option value="">Elige…</option><option>Sí</option><option>No</option></select></label>'
+      : (v.target !== 1
+          ? '<label class="grow">Cociente<input required autocomplete="off" id="q" placeholder="Ej. x² − 2x + 1"></label>'
+          : "") +
+          (v.target !== 2
+            ? '<label class="grow">Resto<input required autocomplete="off" id="r" placeholder="Ej. 0"></label>'
+            : ""),
+  );
+  put("fb", "");
+  put("err", "");
+  $("advance").hidden = true;
+  $("response").hidden = false;
+  $("help").hidden = v.aid === 2;
+  v.id = session + "-" + index;
+  quiz.question({
+    id: v.id,
+    text: $("question").firstChild.textContent,
+    topic: v.method,
+  });
+}
+$("gstart").onclick = () => {
+  set = batch("g");
+  if (!set) return;
+  session = Date.now().toString();
+  index = hits = skips = 0;
+  $("config").hidden = true;
+  $("game").hidden = false;
+  put("summary", "");
+  put("clock", "");
+  if ($("timer").checked) {
+    let start = Date.now();
+    timer = setInterval(
+      () => put("clock", Math.floor((Date.now() - start) / 1000) + " s"),
+      500,
+    );
+  }
+  ask();
+};
+function finish() {
+  clearInterval(timer);
+  $("game").hidden = true;
+  $("config").hidden = false;
+  put(
+    "summary",
+    "<h3>Resultado · " +
+      hits +
+      " aciertos de " +
+      index +
+      " retos cerrados</h3><p>" +
+      (index - hits - skips) +
+      " errores · " +
+      skips +
+      " sin responder · " +
+      (set.length - index) +
+      " pendientes　" +
+      $("clock").textContent +
+      "</p>",
+  );
+}
+$("quit").onclick = () => {
+  if (!$("advance").hidden) index++;
+  else if (quiz.aula.currentTurn()) {
+    skips++;
+    index++;
+  }
+  quiz.close();
+  finish();
+};
+$("help").onclick = () => modal("<h2>Material de consulta</h2>" + notes);
+$("response").onsubmit = (e) => {
+  e.preventDefault();
+  if (!quiz.canAnswer()) return;
+  let v = set[index],
+    q,
+    r,
+    correct,
+    feedback = "";
+  try {
+    if (v.target === 3) correct = ($("yes").value === "Sí") === !v.R.at(-1).n;
+    else {
+      if ($("q")) q = parse($("q").value);
+      if ($("r")) r = parse($("r").value);
+      correct = (!q || same(q, v.Q)) && (!r || same(r, v.R));
+      if (r && r.at(-1).n && r.length >= v.D.length)
+        feedback =
+          "El grado de tu resto debe ser menor que el grado del divisor.";
+      else if (q && r && !correct)
+        feedback = same(q, v.Q)
+          ? "El cociente es correcto. Revisa la resta final."
+          : same(r, v.R)
+            ? "El resto es correcto. Revisa el cociente."
+            : "Revisa el cociente y el resto.";
+    }
+  } catch (err) {
+    $("err").textContent = err.message;
+    return;
+  }
+  let answer =
+    v.target === 3
+      ? $("yes").value
+      : [q, r].filter(Boolean).map(plain).join(" | ");
+  if (!quiz.answer(v.id, correct ? "correct" : "incorrect", answer)) return;
+  if (correct) hits++;
+  $("response").hidden = true;
+  put(
+    "fb",
+    '<h3 class="' +
+      (correct ? "ok" : "bad") +
+      '">' +
+      (correct ? "¡Correcto!" : "Revisa la división") +
+      "</h3>" +
+      feedback +
+      "<p>Tu respuesta　" +
+      (v.target === 3
+        ? answer
+        : [q, r]
+            .filter(Boolean)
+            .map((x) => math(poly(x)))
+            .join("　|　")) +
+      "</p>" +
+      solution(v, v.method === "Ruffini"),
+  );
+  $("advance").hidden = false;
+  put(
+    "advance",
+    index + 1 === set.length ? "Ver resultado" : "Siguiente reto →",
+  );
+};
+$("advance").onclick = () => {
+  index++;
+  ask();
+};
+let sheet,
+  space,
+  template,
+  answers = false,
+  fixed = false;
+function preview() {
+  let s =
+    '<article class="' +
+    (fixed ? (answers ? "classKey" : "classSheet") : "") +
+    '"><b>JMB　·　Matemáticas 3.º ESO　·　3.2 Álgebra</b><h2>' +
+    (answers ? "Solucionario" : "Ficha") +
+    " · División de polinomios</h2>";
+  if (!answers)
+    s +=
+      "<p>Nombre y apellidos __________________________　Curso ______　Fecha __________</p><p>Usa el método indicado. Justifica cada respuesta y comprueba la división.</p>" +
+      (sheet[0].aid === 0
+        ? "<p>Consulta　D = d · C + R. Si d = x − a, entonces R = D(a). El resto es cero o tiene grado inferior al divisor.</p>"
+        : "");
+  sheet.forEach((v, i) => {
+    let frame = v.method === "Ruffini" ? ruffDiagram(v, 0) : longDiagram(v, 0);
+    s +=
+      '<div class="task"><b>' +
+      (i + 1) +
+      ". </b>" +
+      statement(v) +
+      (answers
+        ? "<p></p>" + solution(v, v.method === "Ruffini")
+        : (v.aid === 1 ? "<p>" + hint(v) + "</p>" : "") +
+          (template ? '<div style="overflow:auto">' + frame + "</div>" : "") +
+          '<div class="space" style="height:' +
+          space +
+          'mm"></div>') +
+      "</div>";
+  });
+  put(
+    "preview",
+    '<p class="row" id="actions"><button id="toggle">' +
+      (answers ? "Ver ejercicios" : "Ver soluciones") +
+      '</button><button id="printQ">Imprimir ficha / PDF</button><button id="printA">Imprimir soluciones / PDF</button></p>' +
+      s +
+      "</article>",
+  );
+  $("toggle").onclick = () => {
+    answers = !answers;
+    preview();
+  };
+  function printOne(a) {
+    answers = a;
+    preview();
+    window.print();
+  }
+  $("printQ").onclick = () => printOne(false);
+  $("printA").onclick = () => printOne(true);
+}
+$("sstart").onclick = () => {
+  let data = batch("s");
+  if (!data) return;
+  fixed = false;
+  sheet = data;
+  space = [40, 65, 21][$("space").selectedIndex];
+  template = $("template").checked;
+  answers = false;
+  preview();
+  $("actions").scrollIntoView();
+};
+// Selección fija para la primera sesión de aula.
+function classroomSheet() {
+  fixed = true;
+  sheet = [
+    ["6x³−9x²+3x", "3x"],
+    ["2x³+5x²−4x−3", "x+3"],
+    ["2x³−x²+7", "x²−2x+1"],
+    ["x³−4x²+x+6", "x−2"],
+    ["2x³−5x+4", "x+2"],
+    ["x⁴−5x²+4", "x−1"],
+  ].map(([p, d], i) => ({
+    ...solve(parse(p), parse(d)),
+    method: i < 3 ? "Clásica" : "Ruffini",
+    aid: 2,
+    target: 0,
+  }));
+  space = 54;
+  template = false;
+  answers = false;
+  preview();
+  $("actions").scrollIntoView();
+}
+$("sheetconfig").insertAdjacentHTML(
+  "beforeend",
+  '<button id="ready">Ficha de clase · 6 divisiones</button>',
+);
+$("ready").onclick = classroomSheet;
+</script><script>const quiz = ModoAula.connectQuiz({
+  metadata: { app: "División de polinomios", activity: "Jugar" },
+  mount: "#mount",
+  feedback: $("fb"),
+  next: $("advance"),
+  skip: $("skip"),
+  status: $("status"),
+  lock(blocked, drawing) {
+    $("fields")
+      .querySelectorAll("input,select")
+      .forEach((el) => (el.disabled = blocked));
+    $("check").disabled = blocked;
+    $("quit").disabled = $("help").disabled = drawing;
+  },
+  clearDraft() {
+    $("response").reset();
+    put("err", "");
+  },
+  advance() {
+    skips++;
+    index++;
+    ask();
+  },
+  finish() {
+    if (!$("game").hidden) finish();
+  },
+});
+</script></html>

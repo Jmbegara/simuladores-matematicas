@@ -1,0 +1,1 @@
+Mantén cada laboratorio en temas/<tema>/<laboratorio>/index.html. Conserva rutas, autoría y accesibilidad. Trabaja en ramas de desarrollo. Revisa TESTING.md y regenera el portátil después de cada cambio. No incluyas datos personales ni material editorial. Actualiza Modo aula únicamente desde la fuente de JMB. No publiques ni fusiones sin autorización.
