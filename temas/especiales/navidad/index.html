@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Operación Campanadas · JMB</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #fff8df;
+      background:
+        radial-gradient(ellipse at 70% 35%, #236563, transparent 58%), #082932;
+      font:
+        clamp(16px, 1.48vw, 25px) / 1.4 system-ui,
+        sans-serif;
+      min-height: 100vh;
+    }
+    header,
+    main {
+      width: min(94%, 1320px);
+      margin: auto;
+    }
+    header,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      padding: 16px 0;
+      border-bottom: 1px solid #fff3;
+      font-size: 0.85em;
+    }
+    strong {
+      font: bold 1.65em Georgia;
+      color: #ffda8b;
+    }
+    header span {
+      flex: 1;
+    }
+    button,
+    select {
+      cursor: pointer;
+      background: #ffffff0b;
+      border: 1px solid #ffffff55;
+      color: inherit;
+      padding: 0.63em 1em;
+      font: 600 0.94em system-ui;
+      border-radius: 13px;
+    }
+    option {
+      color: #102f36;
+    }
+    button:hover,
+    select:hover {
+      background: #ffffff20;
+    }
+    button:focus-visible,
+    select:focus-visible {
+      outline: 4px solid #ff9970;
+    }
+    .go,
+    .go:hover {
+      background: #ffda88;
+      color: #113035;
+      border: 0;
+      box-shadow: 0 4px #b88139;
+      padding: 0.8em 1.35em;
+    }
+    .go:hover {
+      background: #ffebbe;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      min-height: 74vh;
+      gap: 2vw;
+      padding: 26px 0;
+    }
+    h1,
+    h2 {
+      font: bold clamp(44px, 6.1vw, 96px) / 0.99 Georgia;
+      letter-spacing: -0.05em;
+      margin: 0.24em 0;
+    }
+    em,
+    .gold {
+      color: #ffda88;
+    }
+    h2 {
+      font-size: clamp(29px, 3.55vw, 59px);
+      line-height: 1.13;
+      letter-spacing: -0.025em;
+      margin: 0.5em 0;
+    }
+    p {
+      margin: 0.75em 0;
+    }
+    .tag,
+    label,
+    small {
+      font-size: 0.77em;
+      font-weight: 750;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #b5ece0;
+    }
+    label select {
+      display: block;
+      font-size: 1.16em;
+      margin-top: 6px;
+      letter-spacing: normal;
+    }
+    .options {
+      margin: 1.5em 0;
+    }
+    svg {
+      width: 100%;
+      display: block;
+      max-height: 70vh;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.72em;
+      color: #bedbd0;
+      padding: 16px;
+    }
+    .panel {
+      padding: clamp(16px, 2.4vw, 36px);
+      border: 1px solid #ffffff35;
+      background: #082a32cc;
+      border-radius: 24px;
+      margin: 16px 0;
+      text-align: center;
+    }
+    .choices,
+    .teams {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .choices div {
+      background: #fff8e4;
+      color: #173b3b;
+      padding: 0.75em;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 1.22em;
+    }
+    .choices b {
+      color: #ac402c;
+      margin-right: 0.7em;
+    }
+    .choices .right,
+    .teams .on {
+      background: #a9efc3;
+      color: #123735;
+    }
+    .teams {
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    }
+    .teams button {
+      padding: 10px 5px;
+    }
+    .center {
+      justify-content: center;
+    }
+    .lights {
+      display: flex;
+      gap: 5px;
+      margin: 16px 0;
+    }
+    .lights i {
+      height: 9px;
+      flex: 1;
+      background: #ffffff26;
+      border-radius: 8px;
+    }
+    .lights .lit {
+      background: #ffdb78;
+      box-shadow: 0 0 12px #ffd17680;
+    }
+    .big {
+      font: bold clamp(28px, 4vw, 65px) Georgia;
+      letter-spacing: 0.04em;
+      color: #ffda88;
+      margin: 0.4em 0;
+    }
+    #tip {
+      color: #b4eddf;
+    }
+    dialog {
+      border: none;
+      background: #fff9e6;
+      color: #123739;
+      border-radius: 22px;
+      width: min(92%, 700px);
+    }
+    dialog::backdrop {
+      background: #00161ce0;
+    }
+    dialog button {
+      background: #154c48;
+      color: white;
+      float: right;
+    }
+    dialog button:hover {
+      background: #236563;
+    }
+    @media (max-width: 760px) {
+      .hero {
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: stretch;
+        padding: 14px 0;
+      }
+      svg {
+        max-height: 27vh;
+      }
+      .choices {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .choices div {
+        padding: 9px;
+      }
+      .row {
+        gap: 7px;
+      }
+      header {
+        gap: 6px;
+      }
+      header button {
+        padding: 7px;
+      }
+      .teams {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      h1 {
+        font-size: 44px;
+      }
+    }
+  </style>
+  <header>
+    <strong>JMB</strong><span>Matemáticas · 3.º ESO</span
+    ><button id="rules">Cómo jugar</button
+    ><button id="screen" aria-label="Pantalla completa">⛶</button>
+  </header>
+  <main id="app"></main>
+  <footer>Especial de Navidad　✦　JMB　·　v1.0</footer>
+  <dialog id="guide">
+    <form method="dialog"><button>Cerrar</button></form>
+    <h3>Guía para quien dirige</h3>
+    <p>
+      Forma equipos y cambia de portavoz en cada ronda. Cada grupo acuerda una
+      respuesta en voz baja. A la de tres, todos muestran 1, 2 o 3 dedos a la
+      vez. También pueden escribir el número o decirlo por turnos tras anotarlo.
+    </p>
+    <p>
+      Puedes dar una pista o iniciar un reloj opcional. En memoria, muestra la
+      secuencia unos segundos y ocúltala antes de leer la pregunta. En los
+      intermedios juega toda la clase sin puntos.
+    </p>
+    <p>
+      Revela la solución y pulsa los equipos que acertaron. Vuelve a pulsar para
+      corregir. Cada acierto suma un punto y basta uno entre todos para encender
+      la luz de la ronda. Si nadie acierta, explicad la solución y usad el
+      rescate. Nadie pierde puntos. Se admiten empates.
+    </p>
+    <p>
+      Los puntos duran hasta que cierres o recargues la página. Este especial
+      funciona sin nombres, móviles ni sesión de aula.
+    </p>
+  </dialog>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    $("rules").onclick = () => $("guide").showModal();
+    $("screen").onclick = async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen();
+      } catch {
+        alert("Utiliza la opción de pantalla completa del navegador.");
+      }
+    };
+    function village() {
+      let art =
+        '<svg viewBox="0 0 560 480" role="img" aria-label="Pueblo nevado bajo el reloj de las doce"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#092b42"/><stop offset="1" stop-color="#49a69b"/></linearGradient><clipPath id="snow"><rect x="15" y="12" width="530" height="452" rx="210"/></clipPath></defs><g clip-path="url(#snow)"><rect width="560" height="480" fill="url(#sky)"/>';
+      for (let j = 0; j < 110; j++)
+        art +=
+          '<circle fill="#fffce1" cx="' +
+          ((j * 173) % 551) +
+          '" cy="' +
+          ((j * j * 17) % 383) +
+          '" r="' +
+          (1 + (j % 3) / 2) +
+          '"/>';
+      art +=
+        '<path d="M0 315L95 167L186 301L345 137L430 266L508 185L560 311V480H0" fill="#418886"/><path d="M44 247L95 167L140 233L108 212L94 228L81 212Z M454 242L508 185L540 263L510 230L490 240L488 220Z" fill="#ccede7"/><path d="M0 355Q220 246 560 330V480H0" fill="#d2ece5"/><path d="M191 383V166H369V383" fill="#ae4539"/><path d="M180 169L280 40L380 169Z" fill="#153d48" stroke="#fff9dc" stroke-width="9"/><path d="M280 22L290 44L315 46L296 62L302 84L280 71L258 84L264 62L245 46L270 44Z" fill="#ffce6c"/><circle cx="280" cy="210" r="104" fill="#103138" stroke="#edb45a" stroke-width="7"/><circle cx="280" cy="210" r="76" fill="#fff4d8"/>';
+      for (let j = 0; j < 12; j++)
+        art +=
+          '<g transform="rotate(' +
+          j * 30 +
+          ' 280 210)"><circle cx="280" cy="120" r="6" fill="#ffcf70"/><path d="M280 140v11" stroke="#21484c" stroke-width="5"/></g>';
+      art +=
+        '<path d="M280 155V210L245 178" stroke="#163c3e" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="280" cy="210" r="8" fill="#c64733"/>';
+      for (let x of [56, 151, 344, 431])
+        art +=
+          '<g transform="translate(' +
+          x +
+          " " +
+          ((x % 3) * 13 + 311) +
+          ')"><rect width="79" height="96" fill="' +
+          (x % 2 ? "#23535a" : "#d06a44") +
+          '"/><path d="M-9 4L39 -42L88 4" stroke="#fff8e4" stroke-width="11" fill="#143a44"/><path d="M15 23h18v27H15zM47 23h18v27H47z" fill="#ffe195"/></g>';
+      return (
+        art +
+        '<path d="M0 375Q160 415 280 385T560 387V480H0" fill="#f3f5e4"/><path d="M280 459Q185 435 280 384Q245 414 390 460" fill="#b9ded8"/></g></svg>'
+      );
+    }
+    // En cada reto la primera opción es la correcta antes de barajar.
+    const bank = [
+      [
+        "Lógica",
+        "Adelantas al segundo en la carrera de trineos. ¿En qué puesto vas?",
+        ["Segundo", "Primero", "Tercero"],
+        "¿A quién tienes todavía delante?",
+        "Ocupas el puesto de quien acabas de adelantar. El primero sigue delante.",
+      ],
+      [
+        "Memoria",
+        "¿Qué había justo antes del regalo?",
+        ["La estrella", "La campana", "El árbol"],
+        "Piensa en la tercera posición.",
+        "La estrella estaba en tercer lugar y el regalo en el cuarto.",
+        "Campana · Árbol · Estrella · Regalo · Nieve",
+      ],
+      [
+        "Oído fino",
+        "Un reloj tarda 4 segundos en dar 5 campanadas. Al mismo ritmo, ¿cuánto tarda en dar 12?",
+        ["11 segundos", "12 segundos", "9,6 segundos"],
+        "Cuenta los silencios entre golpes.",
+        "De la primera a la quinta hay cuatro intervalos de un segundo. Para doce hacen falta once.",
+      ],
+      [
+        "Ruffini exprés",
+        "Un elfo divide entre x + 5. ¿Qué número pone a la izquierda?",
+        ["−5", "5", "0"],
+        "Busca el valor que hace cero el divisor.",
+        "−5 + 5 = 0. El signo del 5 cambia al despejar x.",
+      ],
+      [
+        "Taller",
+        "Cinco máquinas hacen cinco adornos en cinco minutos. ¿Cuánto tardan cien máquinas iguales en hacer cien adornos?",
+        ["5 minutos", "100 minutos", "1 minuto"],
+        "¿Cuánto tarda una máquina en hacer un adorno?",
+        "Cada máquina hace uno en cinco minutos. Las cien trabajan a la vez.",
+      ],
+      [
+        "Código secreto",
+        "¿Qué grupo de letras sigue?",
+        ["EEEEE", "DDDDD", "FFFFF"],
+        "Mira tanto el alfabeto como la longitud.",
+        "Avanza una letra y se añade una repetición.",
+        "",
+        "A · BB · CCC · DDDD · ¿?",
+      ],
+      [
+        "Lógica",
+        "Dos padres y dos hijos se comen tres polvorones. Cada uno come uno entero. ¿Cómo encaja?",
+        ["Son tres personas", "Son cuatro personas", "Es imposible"],
+        "Una persona puede tener dos papeles.",
+        "Abuelo, padre e hijo. El del medio es hijo del abuelo y padre del pequeño.",
+      ],
+      [
+        "Memoria",
+        "¿Cuánto sumaban los dos números de los extremos?",
+        ["11", "10", "13"],
+        "Recuerda solo el primero y el último.",
+        "Los extremos eran 8 y 3. Su suma es 11.",
+        "8　4　1　9　3",
+      ],
+      [
+        "Cuenta atrás",
+        "¿Cuántas veces aparece la cifra 2 al numerar las puertas del 1 al 24?",
+        ["8", "7", "6"],
+        "En la puerta 22 aparece dos veces.",
+        "En las unidades aparece en 2, 12 y 22. En las decenas, del 20 al 24. Total, 3 + 5.",
+      ],
+      [
+        "El intruso",
+        "¿Qué divisor deja resto cero al dividir x² − 9?",
+        ["x + 3", "x + 9", "x − 1"],
+        "¿Qué número al cuadrado da 9?",
+        "Al sustituir x por −3 sale 9 − 9 = 0. También vale la identidad (x + 3)(x − 3).",
+      ],
+      [
+        "Probabilidad",
+        "En una bolsa opaca hay calcetines rojos y verdes. ¿Cuántos sacas como mínimo para garantizar dos del mismo color?",
+        ["3", "2", "4"],
+        "Imagina que los dos primeros son distintos.",
+        "Si salen uno de cada color, el tercero coincide con alguno de ellos.",
+      ],
+      [
+        "El gran final",
+        "Cuatro personas brindan una vez con cada una de las demás. ¿Cuántos choques de copas se oyen?",
+        ["6", "12", "8"],
+        "Un brindis entre dos solo cuenta una vez.",
+        "La primera brinda con tres, la segunda con dos más y la tercera con una más. 3 + 2 + 1 = 6.",
+      ],
+    ];
+    const names = [
+      "Renos",
+      "Turrones",
+      "Elfos",
+      "Copos",
+      "Estrellas",
+      "Cascabeles",
+    ];
+    let points, deck, n, answers, marked, rescue, lights, timer;
+    function show(s) {
+      clearInterval(timer);
+      $("app").innerHTML = s;
+      window.scrollTo(0, 0);
+    }
+    function home() {
+      show(
+        '<div class="hero"><div><small>Especial de Navidad　 /　 3.º ESO</small><h1>Operación<br><em>Campanadas</em></h1><p>El reloj del pueblo se ha parado. Encended las luces antes de medianoche con acertijos, memoria y un toque de álgebra.</p><div class="row options"><label>Equipos<select id="count">' +
+          names
+            .map(
+              (_, i) =>
+                "<option " +
+                (i === 3 ? "selected" : "") +
+                ' value="' +
+                (i + 1) +
+                '">' +
+                (i ? i + 1 : "Toda la clase") +
+                "</option>",
+            )
+            .join("") +
+          '</select></label><label>Partida<select id="length"><option value="12">12 retos · 30–40 min</option><option value="6">6 retos · 15–20 min</option></select></label></div><button class="go" onclick="start()">Poner el reloj en marcha →</button></div>' +
+          village() +
+          "</div>",
+      );
+    }
+    function start() {
+      points = names.slice(0, +$("count").value).map(() => 0);
+      deck =
+        $("length").value === "6" ? [0, 1, 2, 3, 6, 11] : bank.map((_, i) => i);
+      n = 0;
+      lights = 0;
+      round();
+    }
+    const label = (i) => (points.length === 1 ? "Clase" : names[i]);
+    function bar() {
+      return (
+        '<div class="lights">' +
+        deck
+          .map((_, i) => '<i class="' + (i < lights ? "lit" : "") + '"></i>')
+          .join("") +
+        '</div><div class="row"><small>Campanada ' +
+        (n + 1) +
+        " de " +
+        deck.length +
+        "　·　" +
+        bank[deck[n]][0] +
+        '</small><span style="flex:1"></span><b class="gold">✦ ' +
+        lights +
+        " / " +
+        deck.length +
+        "</b><button onclick=\"if(confirm('¿Salir y borrar los puntos?'))home()\">Salir</button></div>"
+      );
+    }
+    function clock() {
+      clearInterval(timer);
+      let b = $("clock"),
+        t = 30;
+      b.textContent = "30 s";
+      b.disabled = true;
+      timer = setInterval(() => {
+        b.textContent = --t + " s";
+        if (!t) {
+          clearInterval(timer);
+          b.textContent = $("hint") ? "¡A votar!" : "¡Tiempo!";
+          b.disabled = false;
+        }
+      }, 1000);
+    }
+    function round() {
+      marked = new Set();
+      rescue = false;
+      answers = [0, 1, 2];
+      for (let i = 2; i; i--) {
+        let j = Math.floor(Math.random() * (i + 1));
+        [answers[i], answers[j]] = [answers[j], answers[i]];
+      }
+      let seq = bank[deck[n]][5];
+      if (seq)
+        show(
+          bar() +
+            '<div class="panel"><h2>¡Mirad bien!</h2><p>Tenéis unos segundos para memorizar el orden.</p><div class="big">' +
+            seq +
+            '</div><button class="go" onclick="question()">Ocultar y preguntar →</button></div>',
+        );
+      else question();
+    }
+    function question(done = false) {
+      let [, q, a, h, why, , code] = bank[deck[n]];
+      show(
+        bar() +
+          '<div class="panel">' +
+          (code ? '<div class="big">' + code + "</div>" : "") +
+          "<h2>" +
+          q +
+          '</h2><div class="choices">' +
+          answers
+            .map(
+              (j, i) =>
+                '<div class="' +
+                (done && !j ? "right" : "") +
+                '"><b>' +
+                (i + 1) +
+                "</b>" +
+                a[j] +
+                (done && !j ? " ✓" : "") +
+                "</div>",
+            )
+            .join("") +
+          "</div>" +
+          (done
+            ? "<p>" + why + "</p>"
+            : '<p id="tip">Votad a la vez con 1, 2 o 3 dedos.</p><div class="row center"><button id="clock" onclick="clock()">◷ 30 s</button><button id="hint">Pista</button><button class="go" onclick="question(true)">Revelar respuesta</button></div>') +
+          '</div><div id="scores"></div>',
+      );
+      if (!done) {
+        $("hint").onclick = () => ($("tip").textContent = h);
+        $("scores").innerHTML =
+          '<div class="row center">' +
+          points
+            .map(
+              (v, i) =>
+                "<span>" + label(i) + '　<b class="gold">' + v + "</b></span>",
+            )
+            .join("") +
+          "</div>";
+      } else score();
+    }
+    function score() {
+      $("scores").innerHTML =
+        '<div class="center row">Marca los aciertos para sumar un punto por equipo.</div><div class="teams">' +
+        points
+          .map(
+            (v, i) =>
+              '<button aria-pressed="' +
+              marked.has(i) +
+              '" class="' +
+              (marked.has(i) ? "on" : "") +
+              '" onclick="mark(' +
+              i +
+              ')">' +
+              (marked.has(i) ? "✓ " : "") +
+              label(i) +
+              " · " +
+              (v + Number(marked.has(i))) +
+              "</button>",
+          )
+          .join("") +
+        '</div><div class="row center">' +
+        (marked.size
+          ? ""
+          : "<button id='rescue' onclick='rescue=!rescue;score()'>" +
+            (rescue
+              ? "✓ Luz rescatada"
+              : "Rescatar luz explicando la solución") +
+            "</button>") +
+        '<button class="go" onclick="nextRound()">' +
+        (n === deck.length - 1
+          ? "Ver final"
+          : marked.size || rescue
+            ? "Encender luz y continuar →"
+            : "Pasar sin luz →") +
+        "</button></div>";
+    }
+    function mark(i) {
+      rescue = false;
+      if (marked.has(i)) marked.delete(i);
+      else marked.add(i);
+      score();
+    }
+    function nextRound() {
+      if (marked.size || rescue) lights++;
+      marked.forEach((i) => points[i]++);
+      n++;
+      if (n === deck.length) return finale();
+      if (n % Math.floor(deck.length / 3) === 0) {
+        let first = n === deck.length / 3;
+        show(
+          '<div class="panel"><small>Intermedio sin puntos · 1 minuto</small><h2>' +
+            (first ? "Villancico en silencio" : "Foto congelada") +
+            "</h2><p>" +
+            (first
+              ? "Una persona elige mentalmente un villancico y lo representa sin hablar ni cantar. ¡Los demás intentan adivinarlo!"
+              : "Cada equipo forma una escena navideña y se queda inmóvil cinco segundos. Los demás ponen título a la foto imaginaria. Se puede hacer desde el asiento.") +
+            '</p><div class="row center"><button id="clock" onclick="clock()">◷ 30 s</button><button class="go" onclick="round()">Volver al reloj →</button></div></div>',
+        );
+      } else round();
+    }
+    function finale() {
+      let top = Math.max(...points),
+        won = points.map((x, i) => (x === top ? label(i) : "")).filter(Boolean);
+      show(
+        '<div class="hero"><div><small>✦ ' +
+          lights +
+          " de " +
+          deck.length +
+          " luces encendidas</small><h1>" +
+          (lights === deck.length ? "¡Medianoche!" : "¡Fin de fiesta!") +
+          '</h1><h2 class="gold">¡Felices vacaciones!</h2><p>' +
+          (points.length === 1 || !top
+            ? "¡Gracias por jugar!"
+            : (won.length > 1 ? "Empate en cabeza · " : "Primer puesto · ") +
+              won.join(" y ")) +
+          "</p>" +
+          points
+            .map(
+              (v, i) =>
+                "<p>" + label(i) + "　" + v + " / " + deck.length + "</p>",
+            )
+            .join("") +
+          '<button class="go" onclick="home()">Nueva partida</button></div>' +
+          village().replace("L245 178", "L280 155") +
+          "</div>",
+      );
+    }
+    home();
+  </script>
+</html>
